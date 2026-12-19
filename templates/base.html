@@ -8,14 +8,26 @@
     {% block meta %}
     <meta
       name="description"
-      content="Business Analyst and IT Project Manager with 13+ years experience"
+      content="{% block meta_description %}Prosper Popoola is a business analyst helping financial institutions assess and prepare for emerging technology security risk, focusing on post-quantum cryptography migration and AI security governance.{% endblock %}"
     />
     <meta
       name="keywords"
-      content="Business Analyst, IT Project Manager, ITSD, ITSM"
+      content="Business Analyst, Post-Quantum Cryptography, PQC, AI Security, AI Governance, Cybersecurity Business Analysis, Technology Risk, ITSM"
     />
     <meta name="author" content="Prosper Popoola" />
     {% endblock %}
+
+    <link rel="canonical" href="{{ request.build_absolute_uri }}" />
+
+    <!-- Open Graph / social share previews (LinkedIn, X, etc.) -->
+    <meta property="og:site_name" content="Prosper Popoola" />
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}" />
+    <meta property="og:title" content="{% block og_title %}Prosper Popoola | Business Analyst, AI Security &amp; PQC Readiness{% endblock %}" />
+    <meta property="og:description" content="{% block og_description %}Business analyst helping financial institutions prepare for post-quantum cryptography and AI security risk.{% endblock %}" />
+    <meta property="og:url" content="{{ request.build_absolute_uri }}" />
+    <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'me.jpg' %}{% endblock %}" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@Dr3iUndAchtzig" />
 
     <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}" />
     <title>{% block title %}Prosper Popoola{% endblock %}</title>
@@ -215,22 +227,25 @@
                 href="https://www.linkedin.com/in/oluwaseun-popoola-4a826421/"
                 class="text-white me-4"
                 target="_blank"
-                ><i class="fab fa-linkedin fa-lg"></i
+                rel="noopener"
+                 aria-label="LinkedIn"><i class="fab fa-linkedin fa-lg"></i
               ></a>
               <a href="mailto:email@popoola.org.ng" class="text-white me-4"
-                ><i class="fas fa-envelope fa-lg"></i
+                 aria-label="Email"><i class="fas fa-envelope fa-lg"></i
               ></a>
               <a
                 href="https://github.com/prompt2k2"
                 class="text-white me-4"
                 target="_blank"
-                ><i class="fab fa-github fa-lg"></i
+                rel="noopener"
+                 aria-label="GitHub"><i class="fab fa-github fa-lg"></i
               ></a>
               <a
                 href="https://x.com/Dr3iUndAchtzig"
                 class="text-white"
                 target="_blank"
-                ><i class="fab fa-x-twitter fa-lg"></i
+                rel="noopener"
+                 aria-label="X (Twitter)"><i class="fab fa-x-twitter fa-lg"></i
               ></a>
             </div>
           </div>

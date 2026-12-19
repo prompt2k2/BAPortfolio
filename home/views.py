@@ -13,32 +13,83 @@ def error_500(request):
     return render(request, '500.html', status=500)
 
 def home(request):
-    # Get latest blog posts
-    latest_posts = Post.objects.filter(status='published').order_by('-published_date')[:3]
+    published = Post.objects.filter(status='published').order_by('-published_date')
 
-     # My introduction
+    # Pin posts on the homepage by adding the tag "featured" in the admin.
+    # If nothing is pinned, the three most recent posts are shown instead.
+    featured_posts = [
+        p for p in published.filter(tags__icontains='featured')
+        if 'featured' in [t.strip().lower() for t in p.tags.split(',')]
+    ][:3]
+    latest_posts = featured_posts or list(published[:3])
+
     intro = {
-        'title': 'Prosper O. Popoola',
-        'tagline': 'Transforming business needs into technical solutions',
-        'description': 'Expert in requirements analysis, business process reengineering, process optimization, and stakeholder management.',
-        'highlights': [
-            'IT Service Delivery & Management',
-            'Process Improvement & Optimization',
-            'Stakeholder Management',
-            'Business Process Re-engineering',
-        ]
+        'name': 'Prosper O. Popoola',
+        'role': 'Business Analyst · Technology Security Risk',
+        'tagline': (
+            'I help financial institutions understand, assess and prepare for '
+            'emerging technology security risk, with a focus on post-quantum '
+            'cryptography migration and AI security governance.'
+        ),
+        'description': (
+            'A business analyst with 16 years of combined experience in IT, '
+            'across business analysis, IT management and project delivery. '
+            'I connect risk, process and technology: turning security and '
+            'regulatory requirements into clear, testable work that '
+            'architects, risk teams and suppliers can act on.'
+        ),
     }
+
+    focus_areas = [
+        {
+            'icon': 'fa-shield-halved',
+            'title': 'PQC & AI security',
+            'text': 'My current focus: post-quantum readiness (cryptographic '
+                    'discovery, inventories, migration roadmaps) and AI security '
+                    'governance for financial services.',
+        },
+        {
+            'icon': 'fa-list-check',
+            'title': 'Security requirements',
+            'text': 'Translating Windows Server CIS Benchmark controls into '
+                    'clear, buildable requirements and acceptance criteria in a '
+                    'regulated financial institution.',
+        },
+        {
+            'icon': 'fa-diagram-project',
+            'title': 'Process improvement',
+            'text': 'Redesigned patching for a 3,000-server estate, cutting '
+                    'manual effort by 35%. AS-IS and TO-BE modelling in BPMN 2.0.',
+        },
+        {
+            'icon': 'fa-server',
+            'title': 'IT delivery',
+            'text': 'Cut incident resolution from 3 days to 22 hours with 99.98% '
+                    'uptime, and led an ERP across 11 companies that cut '
+                    'reporting from 80 days to 15.',
+        },
+    ]
+
+    # "Learning in public": what is being studied now. Update as it changes.
+    learning_now = [
+        'NCSC post-quantum migration timelines',
+        'NIST IR 8547 and the FIPS 203, 204 and 205 PQC standards',
+        'Microsoft Learn: Responsible AI and Azure security',
+    ]
 
     context = {
         'intro': intro,
+        'focus_areas': focus_areas,
+        'learning_now': learning_now,
         'latest_posts': latest_posts,
+        'posts_are_featured': bool(featured_posts),
     }
     return render(request, 'home/index.html', context)
 
 def about(request):
     professional_summary = {
         'title': 'Business Analyst',
-        'summary': 'Results-driven Business Analyst with 5+ years of experience in...',
+        'summary': 'Business Analyst with 16 years of combined experience in IT.',
         'skills': [
             'Requirements Gathering & Analysis',
             'Process Modeling & Optimization',
