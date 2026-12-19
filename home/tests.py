@@ -72,7 +72,7 @@ class SiteTests(TestCase):
 
     def test_comment_saved_for_people(self):
         self.client.post('/blog/post/', {
-            'name': 'Reader', 'email': 'r@example.com', 'comment': 'Nice post',
+            'name': 'Reader', 'email': 'r@example.com', 'comment': 'Nice post, really helpful.',
             'form_ts': aged_ts()})
         self.assertEqual(Comment.objects.count(), 1)
 
@@ -90,7 +90,7 @@ class SiteTests(TestCase):
         self.assertEqual(response.status_code, 302)
 
     def comment(self, **extra):
-        data = {'name': 'Reader', 'email': 'r@example.com', 'comment': 'Nice post', 'form_ts': aged_ts()}
+        data = {'name': 'Reader', 'email': 'r@example.com', 'comment': 'Nice post, really helpful.', 'form_ts': aged_ts()}
         data.update(extra)
         return self.client.post('/blog/post/', data)
 
@@ -114,6 +114,22 @@ class SiteTests(TestCase):
     def test_comment_mentioning_dotnet_is_allowed(self):
         self.comment(comment='I use the .NET framework at work.')
         self.assertEqual(Comment.objects.count(), 1)
+
+    def test_nonsense_comments_are_rejected(self):
+        for junk in ('a' * 500, 'ok', 'asd asd asd asd asd', 'nice nice nice nice nice post',
+                     'qwertyuiopasdfghjklzxcvbnmqwertyuiopasdfg is here', 'x' * 2001):
+            cache.clear()
+            response = self.comment(comment=junk)
+            self.assertEqual(response.status_code, 200, junk[:20])
+        self.assertEqual(Comment.objects.count(), 0)
+
+    def test_real_comments_are_accepted(self):
+        for text in ('Great write-up, thanks for sharing this.',
+                     'I agree. Clear requirements save so much rework later!!!',
+                     'Très bien expliqué, merci beaucoup pour l’article.'):
+            cache.clear()
+            self.comment(comment=text)
+        self.assertEqual(Comment.objects.count(), 3)
 
     def test_comment_form_renders_timestamp(self):
         response = self.client.get('/blog/post/')
