@@ -71,7 +71,7 @@ def home(request):
     # Headline numbers shown under the hero. All from the CV.
     proof = [
         {'num': '16 yrs', 'label': 'Combined experience in IT'},
-        {'num': '3,000', 'label': 'Servers in a patching process I redesigned, cutting manual effort by 35%'},
+        {'num': '35%', 'label': 'Less manual effort from a cross-team patching redesign across 3,000 servers, where I was the BA'},
         {'num': '3d → 22h', 'label': 'Incident resolution time, with 99.98% uptime'},
         {'num': '80 → 15', 'label': 'Days for group reporting after an ERP rollout across 11 companies'},
     ]
@@ -108,8 +108,9 @@ def about(request):
                 'Lead requirements analysis for Windows Server 2022/2025 CIS Benchmark '
                 'compliance, translating complex security controls into clear, buildable '
                 'requirements and acceptance criteria.',
-                'Analysed and redesigned the patching delivery process for a 3,000-server '
-                'estate, reducing manual effort by 35% and moving the team toward automation.',
+                'As BA on a cross-team redesign of patching delivery across a 3,000-server '
+                'estate (RHEL, Windows and SQL), analysed the existing process and helped '
+                'reduce manual effort by 35% while moving the teams toward automation.',
                 'Facilitate workshops and align engineering, operations and security teams '
                 'on secure, compliant change in a regulated environment.',
             ],
