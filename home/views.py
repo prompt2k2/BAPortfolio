@@ -97,7 +97,7 @@ def home(request):
 
 def about(request):
     # Career history, skills and credentials, taken from the CV.
-    # Contact details are deliberately not shown here.
+    # Contact details and employer names are deliberately not shown here.
     experience = [
         {
             'role': 'Business Analyst',
@@ -117,8 +117,8 @@ def about(request):
         },
         {
             'role': 'IT Manager',
-            'org': 'Starsight Power Utility Limited',
-            'where': 'Lagos, Nigeria',
+            'org': 'Power and utilities',
+            'where': 'Nigeria',
             'dates': 'Feb 2021 to Jan 2023',
             'points': [
                 'Cut incident resolution time from 3 days to 22 hours (about 70%) and '
@@ -139,8 +139,8 @@ def about(request):
         },
         {
             'role': 'IT Manager / Project Manager',
-            'org': 'Income Electrix Limited',
-            'where': 'Port Harcourt, Nigeria',
+            'org': 'Energy sector, group of 11 companies',
+            'where': 'Nigeria',
             'dates': 'Mar 2015 to May 2020',
             'points': [
                 'Took a web-based ERP for a group of 11 companies (120+ users) from design to '
@@ -152,8 +152,8 @@ def about(request):
         },
         {
             'role': 'Earlier IT roles',
-            'org': 'Income Electrix; Vicbol Nigeria',
-            'where': '',
+            'org': 'Energy and technology organisations',
+            'where': 'Nigeria',
             'dates': 'Mar 2010 to Mar 2015',
             'points': [
                 'AS-IS and TO-BE process modelling, ERP and accounting system support, '
