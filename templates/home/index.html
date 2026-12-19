@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Prosper Popoola | Business Analyst, AI Security &amp; PQC Readiness{% endblock %}
+{% block title %}Prosper Popoola | Business Analyst, Technology Change &amp; Security Requirements{% endblock %}
 
 {% block content %}
 <!-- Hero -->
@@ -50,17 +50,14 @@
     <div class="container">
         <div class="section-head">
             <p class="eyebrow">What I work on</p>
-            <h2>Security risk work, grounded in delivery</h2>
-            <p>Where I'm heading, and the business analysis and IT experience it builds on.</p>
+            <h2>Business analysis for technology change</h2>
+            <p>Where I add the most value on a programme today.</p>
         </div>
         <div class="row g-4">
             {% for area in focus_areas %}
             <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
-                <div class="card focus-card{% if area.current %} is-current{% endif %}">
-                    <div class="d-flex justify-content-between align-items-start">
-                        <span class="focus-icon"><i class="fas {{ area.icon }}" aria-hidden="true"></i></span>
-                        {% if area.current %}<span class="tag-current">Current focus</span>{% endif %}
-                    </div>
+                <div class="card focus-card">
+                    <span class="focus-icon"><i class="fas {{ area.icon }}" aria-hidden="true"></i></span>
                     <h3>{{ area.title }}</h3>
                     <p>{{ area.text }}</p>
                 </div>
@@ -70,24 +67,24 @@
     </div>
 </section>
 
-<!-- Learning in public -->
+<!-- Credentials -->
 <section class="section section-alt">
     <div class="container">
-        <div class="row g-5 align-items-start">
+        <div class="row g-5 align-items-center">
             <div class="col-lg-5">
-                <p class="eyebrow">Learning in public</p>
-                <h2>What I'm studying now</h2>
+                <p class="eyebrow">Credentials</p>
+                <h2>Qualified to deliver</h2>
                 <p class="text-secondary">
-                    I'm building a specialism in post-quantum cryptography readiness and AI security
-                    for financial services, and I write about it as I go.
+                    Professional certifications in business analysis, project management and
+                    process improvement, backed by two master's degrees.
                 </p>
-                <a href="{% url 'post_list' %}" class="btn btn-outline-primary mt-2">Read my writing</a>
+                <a href="{% url 'about' %}" class="btn btn-outline-primary mt-2">Full background</a>
             </div>
             <div class="col-lg-7">
                 <div class="card p-4">
-                    <ul class="list-unstyled study-list mb-0">
-                        {% for item in learning_now %}
-                        <li><i class="fas fa-book-open" aria-hidden="true"></i><span>{{ item }}</span></li>
+                    <ul class="list-unstyled cred-grid mb-0">
+                        {% for cred in credentials %}
+                        <li><i class="fas fa-certificate" aria-hidden="true"></i><span>{{ cred }}</span></li>
                         {% endfor %}
                     </ul>
                 </div>
@@ -136,8 +133,8 @@
                 <div class="col-lg-7">
                     <h2 class="mb-2">Let's talk</h2>
                     <p class="mb-0">
-                        Working on post-quantum readiness, AI risk or a security programme that needs
-                        clear requirements? I'm happy to connect. Based in Liverpool, UK, and open to remote work.
+                        Need a business analyst for technology change, security requirements or
+                        process redesign? I'm happy to connect. Based in Liverpool, UK, and open to remote work.
                     </p>
                 </div>
                 <div class="col-lg-5 text-lg-end">
