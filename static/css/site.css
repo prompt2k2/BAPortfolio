@@ -1,0 +1,187 @@
+/* Self-hosted Inter (variable, latin subset) */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../vendor/inter/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  --primary-glass: rgba(255, 255, 255, 0.75);
+  --accent-color: #6366f1;
+  --text-main: #1e293b;
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --footer-bg: #1e293b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  background-attachment: fixed;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text-main);
+  padding-top: 85px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Reading progress bar */
+#progress-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 9999;
+  background: rgba(255, 255, 255, 0.1);
+}
+#progress-bar {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(to right, var(--accent-color), #a855f7);
+}
+
+/* Glass navbar */
+.navbar {
+  background: var(--primary-glass) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+.navbar-brand img {
+  height: 40px;
+  width: 40px;
+}
+.nav-link {
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.nav-link:hover {
+  color: var(--accent-color) !important;
+}
+
+/* Glass cards: a gentle lift on hover */
+.card,
+.post-card {
+  background: var(--primary-glass) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 20px !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+  overflow: hidden;
+}
+.card:hover,
+.post-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08) !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  border: none;
+  border-radius: 12px;
+  padding: 10px 25px;
+  font-weight: 600;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+}
+
+/* Visible keyboard focus */
+a:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+.fw-bold {
+  background: linear-gradient(90deg, #1e293b, #4f46e5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+main {
+  flex: 1;
+}
+.footer {
+  background: var(--footer-bg);
+  color: rgba(255, 255, 255, 0.8);
+}
+.social-icons a {
+  display: inline-block;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+.social-icons a:hover {
+  color: var(--accent-color) !important;
+  transform: translateY(-3px);
+}
+
+/* Scroll reveal (replaces AOS). Elements stay visible unless JS is running,
+   so content never disappears if a script fails. */
+.js-reveal [data-aos] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.js-reveal [data-aos="zoom-in"],
+.js-reveal [data-aos="zoom-out"] {
+  transform: scale(0.96);
+}
+.js-reveal [data-aos="fade-left"] {
+  transform: translateX(24px);
+}
+.js-reveal [data-aos="fade-in"],
+.js-reveal [data-aos="fade-down"] {
+  transform: none;
+}
+.js-reveal [data-aos].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect visitors who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .js-reveal [data-aos] {
+    opacity: 1;
+    transform: none;
+  }
+  .card:hover,
+  .post-card:hover {
+    transform: none;
+  }
+}
+
+/* Spam honeypot: hidden from people, visible to naive bots */
+.hp-field,
+#div_id_website {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

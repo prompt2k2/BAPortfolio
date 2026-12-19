@@ -87,11 +87,16 @@ About{% endblock %} {% block content %}
   <div class="row align-items-center">
     <div class="col-lg-5 text-center mb-5 mb-lg-0" data-aos="zoom-in">
       <div class="profile-img-container position-relative d-inline-block">
-        <img
-          src="{% static 'me.jpg' %}"
-          class="img-fluid rounded-circle shadow-lg border border-5 border-white"
-          alt="Prosper"
-        />
+        <picture>
+          <source srcset="{% static 'me.webp' %}" type="image/webp" />
+          <img
+            src="{% static 'me.jpg' %}"
+            class="img-fluid rounded-circle shadow-lg border border-5 border-white"
+            alt="Prosper Popoola"
+            width="320"
+            height="320"
+          />
+        </picture>
         <div
           class="position-absolute bottom-0 end-0 bg-primary text-white rounded-circle shadow-lg d-flex align-items-center justify-content-center"
           style="width: 60px; height: 60px; border: 4px solid white"
@@ -341,7 +346,7 @@ About{% endblock %} {% block content %}
 <script
   type="text/javascript"
   async
-  src="//cdn.credly.com/assets/utilities/embed.js"
+  src="https://cdn.credly.com/assets/utilities/embed.js"
 ></script>
 
 {% endblock %}

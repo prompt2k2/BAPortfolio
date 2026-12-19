@@ -132,7 +132,7 @@
                     <div class="card-body">
                         <div class="d-flex justify-content-between mb-2">
                             <span class="fw-bold">{{ comment.name }}</span>
-                            <small class="text-muted">{{ comment.created_date|date:"M d, Y" }}</small>
+                            <small class="text-muted">{{ comment.created_at|date:"M d, Y" }}</small>
                         </div>
                         <p class="mb-0 text-muted">{{ comment.comment|linebreaks }}</p>
                     </div>
@@ -178,6 +178,11 @@
         {% endif %}
     </div>
 
+    <div class="hp-field" aria-hidden="true">
+        <label for="{{ comment_form.website.id_for_label }}">Leave this field empty</label>
+        {{ comment_form.website }}
+    </div>
+
     <button type="submit" class="btn btn-primary px-5 py-2 rounded-pill shadow-sm">
         Post Comment <i class="fas fa-paper-plane ms-2"></i>
     </button>
@@ -191,7 +196,7 @@
             <div class="sticky-top" style="top: 100px;">
                 
                 <div class="card glass-sidebar-card border-0 shadow-sm mb-4 text-center p-4">
-                    <img src="{% static 'me.jpg' %}" alt="Prosper" class="rounded-circle mx-auto mb-3 border border-3 border-white shadow-sm" width="80" height="80">
+                    <picture><source srcset="{% static 'me.webp' %}" type="image/webp" /><img src="{% static 'me.jpg' %}" alt="Prosper Popoola" class="rounded-circle mx-auto mb-3 border border-3 border-white shadow-sm object-fit-cover" width="80" height="80" loading="lazy"></picture>
                     <h5 class="fw-bold mb-1">Prosper Popoola</h5>
                     <p class="small text-muted mb-3">Business Analyst & IT Strategist</p>
                     <a href="{% url 'about' %}" class="btn btn-outline-primary btn-sm rounded-pill w-100">View Expertise</a>
@@ -226,23 +231,5 @@
     </div>
 </div>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const headings = document.querySelectorAll('.post-content h2, .post-content h3');
-        const toc = document.getElementById('toc');
-        if (headings.length > 0) {
-            let tocHTML = '<ul class="list-unstyled mb-0">';
-            headings.forEach((heading, index) => {
-                const id = 'section-' + index;
-                heading.id = id;
-                const isSub = heading.tagName === 'H3' ? 'ms-3' : 'fw-semibold';
-                tocHTML += `<li class="mb-2 ${isSub}"><a href="#${id}" class="text-decoration-none">${heading.textContent}</a></li>`;
-            });
-            tocHTML += '</ul>';
-            toc.innerHTML = tocHTML;
-        } else {
-            toc.innerHTML = '<p class="text-muted small mb-0">No sections found.</p>';
-        }
-    });
-</script>
+<script src="{% static 'js/post.js' %}" defer></script>
 {% endblock %}

@@ -1,8 +1,9 @@
 from django import forms
 from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Submit, Layout, Field, Div
+from .spam import HoneypotMixin
 
-class ContactForm(forms.Form):
+class ContactForm(HoneypotMixin, forms.Form):
     name = forms.CharField(
         max_length=100,
         required=True,

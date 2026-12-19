@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.conf import settings
 from blog.models import Post
 from .forms import ContactForm
+from .spam import rate_limited
 
 
 def error_404(request, exception):
@@ -108,6 +109,13 @@ def contact(request):
     """Contact page with form"""
     if request.method == 'POST':
         form = ContactForm(request.POST)
+        if form.is_bot():
+            # Quietly accept so bots get no signal.
+            messages.success(request, 'Your message has been sent successfully! I\'ll get back to you soon.')
+            return redirect('contact')
+        if rate_limited(request, 'contact', limit=3, window=600):
+            messages.error(request, 'Too many messages in a short time. Please try again in a few minutes.')
+            return render(request, 'home/contact.html', {'form': form}, status=429)
         if form.is_valid():
             # Send email
             name = form.cleaned_data['name']

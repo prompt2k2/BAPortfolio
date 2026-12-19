@@ -52,8 +52,12 @@
                 </div>
             </div>
             <div class="col-lg-4 text-center">
-                <img src="{% static 'me.jpg' %}" alt="Prosper Popoola"
-                     class="hero-photo rounded-circle shadow-lg border border-5 border-white" />
+                <picture>
+                    <source srcset="{% static 'me.webp' %}" type="image/webp" />
+                    <img src="{% static 'me.jpg' %}" alt="Prosper Popoola" width="260" height="260"
+                         fetchpriority="high"
+                         class="hero-photo rounded-circle shadow-lg border border-5 border-white" />
+                </picture>
             </div>
         </div>
     </div>
