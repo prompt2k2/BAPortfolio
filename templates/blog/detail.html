@@ -6,6 +6,8 @@
 {% block og_type %}article{% endblock %}
 {% block og_title %}{{ post.title }}{% endblock %}
 {% block og_description %}{{ post.excerpt|striptags }}{% endblock %}
+{% block og_image %}{% if post.featured_image %}{{ request.scheme }}://{{ request.get_host }}{{ post.featured_image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block twitter_card %}{% if post.featured_image %}summary_large_image{% else %}summary{% endif %}{% endblock %}
 
 {% block content %}
 <style>

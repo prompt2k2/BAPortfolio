@@ -62,3 +62,10 @@ class SiteTests(TestCase):
         self.client.post('/blog/post/', {
             'name': 'Reader', 'email': 'r@example.com', 'comment': 'Nice post'})
         self.assertEqual(Comment.objects.count(), 1)
+
+    def test_post_share_image_uses_featured_image(self):
+        self.post.featured_image = 'blog_images/cover.jpg'
+        self.post.save()
+        response = self.client.get('/blog/post/')
+        self.assertContains(response, 'blog_images/cover.jpg')
+        self.assertContains(response, 'summary_large_image')

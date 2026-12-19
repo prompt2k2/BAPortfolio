@@ -26,7 +26,7 @@
     <meta property="og:description" content="{% block og_description %}Business analyst delivering technology change, security requirements and process improvement in regulated organisations.{% endblock %}" />
     <meta property="og:url" content="{{ request.build_absolute_uri }}" />
     <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'me.jpg' %}{% endblock %}" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="{% block twitter_card %}summary{% endblock %}" />
     <meta name="twitter:site" content="@Dr3iUndAchtzig" />
 
     <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}" />
