@@ -40,6 +40,13 @@ class Post(models.Model):
     # Track views
     view_count = models.IntegerField(default=0)
     
+    @property
+    def tag_list(self):
+        """Tags as a clean list. "featured" is an internal flag for pinning
+        posts on the homepage, so it is not shown."""
+        tags = [t.strip() for t in self.tags.replace(',', ' ').split()]
+        return [t for t in tags if t and t.lower() != 'featured']
+
     def get_absolute_url(self):
         return reverse('post_detail', kwargs={'slug': self.slug})
     

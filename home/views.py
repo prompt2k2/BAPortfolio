@@ -45,7 +45,8 @@ def home(request):
         {
             'icon': 'fa-shield-halved',
             'title': 'PQC & AI security',
-            'text': 'My current focus: post-quantum readiness (cryptographic '
+            'current': True,
+            'text': 'Post-quantum readiness (cryptographic '
                     'discovery, inventories, migration roadmaps) and AI security '
                     'governance for financial services.',
         },
@@ -59,16 +60,24 @@ def home(request):
         {
             'icon': 'fa-diagram-project',
             'title': 'Process improvement',
-            'text': 'Redesigned patching for a 3,000-server estate, cutting '
-                    'manual effort by 35%. AS-IS and TO-BE modelling in BPMN 2.0.',
+            'text': 'AS-IS and TO-BE modelling in BPMN 2.0, root-cause analysis '
+                    'and Lean Six Sigma to take manual effort out of operations.',
         },
         {
             'icon': 'fa-server',
             'title': 'IT delivery',
-            'text': 'Cut incident resolution from 3 days to 22 hours with 99.98% '
-                    'uptime, and led an ERP across 11 companies that cut '
-                    'reporting from 80 days to 15.',
+            'text': 'Incident response, ITIL service delivery, and ERP and '
+                    'network programmes delivered end to end as IT manager '
+                    'and project manager.',
         },
+    ]
+
+    # Headline numbers shown under the hero. All from the CV.
+    proof = [
+        {'num': '16 yrs', 'label': 'Combined experience in IT'},
+        {'num': '3,000', 'label': 'Servers in a patching process I redesigned, cutting manual effort by 35%'},
+        {'num': '3d → 22h', 'label': 'Incident resolution time, with 99.98% uptime'},
+        {'num': '80 → 15', 'label': 'Days for group reporting after an ERP rollout across 11 companies'},
     ]
 
     # "Learning in public": what is being studied now. Update as it changes.
@@ -82,28 +91,134 @@ def home(request):
         'intro': intro,
         'focus_areas': focus_areas,
         'learning_now': learning_now,
+        'proof': proof,
         'latest_posts': latest_posts,
         'posts_are_featured': bool(featured_posts),
     }
     return render(request, 'home/index.html', context)
 
 def about(request):
-    professional_summary = {
-        'title': 'Business Analyst',
-        'summary': 'Business Analyst with 16 years of combined experience in IT.',
-        'skills': [
-            'Requirements Gathering & Analysis',
-            'Process Modeling & Optimization',
-            'Stakeholder Management',
-            'Agile/Scrum Methodologies',
-            'Data Analysis & Visualization',
-            'UML & BPMN',
-            'JIRA, Confluence, Visio',
-            'IT Operation, Network Design and Management',
-        ],
+    # Career history, skills and credentials, taken from the CV.
+    # Contact details are deliberately not shown here.
+    experience = [
+        {
+            'role': 'Business Analyst',
+            'org': 'Nationwide Building Society',
+            'where': 'Swindon, UK',
+            'dates': 'Sep 2024 to present',
+            'points': [
+                'Lead requirements analysis for Windows Server 2022/2025 CIS Benchmark '
+                'compliance, translating complex security controls into clear, buildable '
+                'requirements and acceptance criteria.',
+                'Analysed and redesigned the patching delivery process for a 3,000-server '
+                'estate, reducing manual effort by 35% and moving the team toward automation.',
+                'Facilitate workshops and align engineering, operations and security teams '
+                'on secure, compliant change in a regulated environment.',
+            ],
+        },
+        {
+            'role': 'IT Manager',
+            'org': 'Starsight Power Utility Limited',
+            'where': 'Lagos, Nigeria',
+            'dates': 'Feb 2021 to Jan 2023',
+            'points': [
+                'Cut incident resolution time from 3 days to 22 hours (about 70%) and '
+                'sustained 99.98% uptime, owning critical incident response and root cause analysis.',
+                'Managed two cross-functional teams (7 people) across multiple sites, '
+                'ensuring adherence to controls, regulatory requirements and policy.',
+                'Built and managed web applications supporting Network Operating Centre operations.',
+            ],
+        },
+        {
+            'role': 'Independent IT Consultant',
+            'org': 'Self-employed',
+            'where': '',
+            'dates': 'May 2020 to Feb 2021',
+            'points': [
+                'Built a data analytics solution and advised small businesses on IT to scale operations.',
+            ],
+        },
+        {
+            'role': 'IT Manager / Project Manager',
+            'org': 'Income Electrix Limited',
+            'where': 'Port Harcourt, Nigeria',
+            'dates': 'Mar 2015 to May 2020',
+            'points': [
+                'Took a web-based ERP for a group of 11 companies (120+ users) from design to '
+                'implementation across procurement, finance, HR and projects, cutting '
+                'inter-company reporting from 80 days to 15.',
+                'Project-managed an MPLS network connecting 32 offices across 5 states, delivered on schedule.',
+                'Led development and testing of online CRM and accounting systems.',
+            ],
+        },
+        {
+            'role': 'Earlier IT roles',
+            'org': 'Income Electrix; Vicbol Nigeria',
+            'where': '',
+            'dates': 'Mar 2010 to Mar 2015',
+            'points': [
+                'AS-IS and TO-BE process modelling, ERP and accounting system support, '
+                'Active Directory, backup and disaster recovery.',
+            ],
+        },
+    ]
 
+    skills = [
+        {
+            'title': 'Business analysis',
+            'icon': 'fa-diagram-project',
+            'items': [
+                'Discovery, workshops and stakeholder interviews',
+                'Functional requirements and acceptance criteria',
+                'AS-IS / TO-BE modelling in BPMN 2.0',
+                'Root cause analysis, Lean Six Sigma',
+            ],
+        },
+        {
+            'title': 'Security and technology change',
+            'icon': 'fa-shield-halved',
+            'items': [
+                'Security control requirements (CIS Benchmarks)',
+                'Platform upgrades and infrastructure modernisation',
+                'ERP implementation and system integration',
+                'Operational readiness and business continuity',
+            ],
+        },
+        {
+            'title': 'Delivery and tools',
+            'icon': 'fa-screwdriver-wrench',
+            'items': [
+                'Full project lifecycle, Agile and Waterfall (PMP)',
+                'Jira, JSM, Confluence, ServiceNow',
+                'Visio, draw.io, Power BI, SQL, Python',
+                'UAT and implementation support',
+            ],
+        },
+    ]
+
+    certifications = [
+        'BCS International Diploma in Business Analysis',
+        'ECBA: Entry Certificate in Business Analysis (IIBA)',
+        'Project Management Professional (PMP), PMI',
+        'Lean Six Sigma Green Belt',
+        'Microsoft Certified: Azure Fundamentals',
+        'IBM Data Science Professional Certificate',
+        'ITIL Foundation',
+    ]
+
+    education = [
+        {'degree': 'MSc Embedded Systems and IC Design', 'school': 'Liverpool John Moores University', 'years': '2023 to 2024'},
+        {'degree': 'MSc Information Technology', 'school': 'National Open University of Nigeria', 'years': '2012 to 2014'},
+        {'degree': 'BTech Computer Engineering', 'school': 'Ladoke Akintola University of Technology', 'years': '2003 to 2008'},
+    ]
+
+    context = {
+        'experience': experience,
+        'skills': skills,
+        'certifications': certifications,
+        'education': education,
     }
-    return render(request, 'home/about.html' , {'summary':professional_summary})
+    return render(request, 'home/about.html', context)
 
 def contact(request):
     """Contact page with form"""
