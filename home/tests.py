@@ -69,3 +69,9 @@ class SiteTests(TestCase):
         response = self.client.get('/blog/post/')
         self.assertContains(response, 'blog_images/cover.jpg')
         self.assertContains(response, 'summary_large_image')
+
+    def test_rate_limit_is_per_visitor_behind_cloudflare(self):
+        for _ in range(3):
+            self.client.post('/contact/', self.contact_data(), HTTP_CF_CONNECTING_IP='203.0.113.1')
+        response = self.client.post('/contact/', self.contact_data(), HTTP_CF_CONNECTING_IP='203.0.113.2')
+        self.assertEqual(response.status_code, 302)

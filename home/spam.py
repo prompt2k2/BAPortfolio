@@ -23,8 +23,15 @@ class HoneypotMixin(forms.Form):
 
 
 def client_ip(request):
-    # PythonAnywhere sets X-Real-IP to the visitor's address.
-    return request.META.get('HTTP_X_REAL_IP') or request.META.get('REMOTE_ADDR', '')
+    # The site sits behind Cloudflare, then PythonAnywhere. Cloudflare passes
+    # the visitor's address in CF-Connecting-IP; without it, X-Real-IP from
+    # PythonAnywhere would be a Cloudflare edge address shared by many visitors.
+    meta = request.META
+    return (
+        meta.get('HTTP_CF_CONNECTING_IP')
+        or meta.get('HTTP_X_REAL_IP')
+        or meta.get('REMOTE_ADDR', '')
+    )
 
 
 def rate_limited(request, scope, limit=5, window=600):
