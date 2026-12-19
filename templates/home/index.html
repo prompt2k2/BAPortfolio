@@ -68,7 +68,7 @@
 <section class="py-5">
     <div class="container">
         <h2 class="text-center mb-2">What I work on</h2>
-        <p class="text-center text-secondary mb-5">Security risk work, built on years of business analysis and IT service delivery.</p>
+        <p class="text-center text-secondary mb-5">Security risk work, built on 16 years of combined experience in IT.</p>
         <div class="row">
             {% for area in focus_areas %}
             <div class="col-md-6 col-lg-3 mb-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
@@ -95,30 +95,18 @@
                 <h2 class="mb-3">Learning in public</h2>
                 <p class="text-secondary">
                     I'm building a specialism in post-quantum cryptography readiness and AI security
-                    for financial services. Here's what I'm studying now and what comes next.
+                    for financial services. Here's what I'm studying at the moment.
                     I write about it as I go on the blog and on LinkedIn.
                 </p>
                 <a href="{% url 'post_list' %}" class="btn btn-outline-primary mt-2">Read my writing</a>
             </div>
-            <div class="col-md-6 col-lg-4">
+            <div class="col-lg-7">
                 <div class="card h-100 post-card">
                     <div class="card-body">
                         <h3 class="fs-5 mb-3"><i class="fas fa-book-open text-primary me-2"></i>Studying now</h3>
                         <ul class="list-unstyled learning-list mb-0">
-                            {% for item in learning.now %}
+                            {% for item in learning_now %}
                             <li><i class="fas fa-circle-half-stroke text-primary me-2 small"></i>{{ item }}</li>
-                            {% endfor %}
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="card h-100 post-card">
-                    <div class="card-body">
-                        <h3 class="fs-5 mb-3"><i class="fas fa-flag-checkered text-primary me-2"></i>Up next</h3>
-                        <ul class="list-unstyled learning-list mb-0">
-                            {% for item in learning.next %}
-                            <li><i class="far fa-circle text-primary me-2 small"></i>{{ item }}</li>
                             {% endfor %}
                         </ul>
                     </div>

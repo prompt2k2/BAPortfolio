@@ -32,9 +32,10 @@ def home(request):
             'cryptography migration and AI security governance.'
         ),
         'description': (
-            'A business analyst with a background in IT management and service '
-            'delivery. I connect risk, process and technology: turning security '
-            'and regulatory requirements into clear, testable work that '
+            'A business analyst with 16 years of combined experience in IT, '
+            'across business analysis, IT management and project delivery. '
+            'I connect risk, process and technology: turning security and '
+            'regulatory requirements into clear, testable work that '
             'architects, risk teams and suppliers can act on.'
         ),
         # Optional: set to a file in static/, e.g. 'cv/Prosper-Popoola-CV.pdf',
@@ -44,49 +45,45 @@ def home(request):
 
     focus_areas = [
         {
-            'icon': 'fa-key',
-            'title': 'Post-quantum readiness',
-            'text': 'Cryptographic discovery, inventories and migration '
-                    'roadmaps aligned to the NCSC 2028, 2031 and 2035 milestones.',
+            'icon': 'fa-shield-halved',
+            'title': 'PQC & AI security',
+            'text': 'My current focus: post-quantum readiness (cryptographic '
+                    'discovery, inventories, migration roadmaps) and AI security '
+                    'governance for financial services.',
         },
         {
-            'icon': 'fa-robot',
-            'title': 'AI security & governance',
-            'text': 'AI use-case risk tiering, threat modelling and control '
-                    'mapping against NIST AI RMF, ISO/IEC 42001 and OWASP.',
+            'icon': 'fa-list-check',
+            'title': 'Security requirements',
+            'text': 'Translating Windows Server CIS Benchmark controls into '
+                    'clear, buildable requirements and acceptance criteria in a '
+                    'regulated financial institution.',
         },
         {
             'icon': 'fa-diagram-project',
-            'title': 'Business analysis',
-            'text': 'Requirements engineering, BPMN process mapping, gap and '
-                    'impact analysis, and user stories with clear acceptance criteria.',
+            'title': 'Process improvement',
+            'text': 'Redesigned patching for a 3,000-server estate, cutting '
+                    'manual effort by 35%. AS-IS and TO-BE modelling in BPMN 2.0.',
         },
         {
             'icon': 'fa-server',
-            'title': 'IT service management',
-            'text': 'ITIL 4 service delivery, SLA and KPI management, change '
-                    'advisory and incident response.',
+            'title': 'IT delivery',
+            'text': 'Cut incident resolution from 3 days to 22 hours with 99.98% '
+                    'uptime, and led an ERP across 11 companies that cut '
+                    'reporting from 80 days to 15.',
         },
     ]
 
-    # "Learning in public": what is being studied now and what comes next.
-    # Update as items are completed.
-    learning = {
-        'now': [
-            'NCSC post-quantum migration timelines',
-            'NIST IR 8547 and the FIPS 203, 204 and 205 PQC standards',
-            'Microsoft Learn: Responsible AI and Azure security',
-        ],
-        'next': [
-            'IIBA Certificate in Cybersecurity Analysis (IIBA-CCA), 2027',
-            'IAPP AI Governance Professional (AIGP), 2027',
-        ],
-    }
+    # "Learning in public": what is being studied now. Update as it changes.
+    learning_now = [
+        'NCSC post-quantum migration timelines',
+        'NIST IR 8547 and the FIPS 203, 204 and 205 PQC standards',
+        'Microsoft Learn: Responsible AI and Azure security',
+    ]
 
     context = {
         'intro': intro,
         'focus_areas': focus_areas,
-        'learning': learning,
+        'learning_now': learning_now,
         'latest_posts': latest_posts,
         'posts_are_featured': bool(featured_posts),
     }
@@ -95,7 +92,7 @@ def home(request):
 def about(request):
     professional_summary = {
         'title': 'Business Analyst',
-        'summary': 'Results-driven Business Analyst with 5+ years of experience in...',
+        'summary': 'Business Analyst with 16 years of combined experience in IT.',
         'skills': [
             'Requirements Gathering & Analysis',
             'Process Modeling & Optimization',
