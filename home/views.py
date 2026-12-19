@@ -33,7 +33,7 @@ def home(request):
             'teams can actually build.'
         ),
         'description': (
-            'Business analyst at Nationwide Building Society, with 16 years of '
+            'Business analyst in UK financial services, with 16 years of '
             'combined experience in IT across business analysis, IT management '
             'and project delivery.'
         ),
@@ -101,8 +101,8 @@ def about(request):
     experience = [
         {
             'role': 'Business Analyst',
-            'org': 'Nationwide Building Society',
-            'where': 'Swindon, UK',
+            'org': 'UK financial services',
+            'where': '',
             'dates': 'Sep 2024 to present',
             'points': [
                 'Lead requirements analysis for Windows Server 2022/2025 CIS Benchmark '
@@ -205,17 +205,10 @@ def about(request):
         'ITIL Foundation',
     ]
 
-    education = [
-        {'degree': 'MSc Embedded Systems and IC Design', 'school': 'Liverpool John Moores University', 'years': '2023 to 2024'},
-        {'degree': 'MSc Information Technology', 'school': 'National Open University of Nigeria', 'years': '2012 to 2014'},
-        {'degree': 'BTech Computer Engineering', 'school': 'Ladoke Akintola University of Technology', 'years': '2003 to 2008'},
-    ]
-
     context = {
         'experience': experience,
         'skills': skills,
         'certifications': certifications,
-        'education': education,
     }
     return render(request, 'home/about.html', context)
 

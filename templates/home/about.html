@@ -15,7 +15,7 @@
         <h1>Business analyst for technology change</h1>
         <p class="hero-lead mb-3">
           I have 16 years of combined experience in IT, across business analysis, IT management
-          and project delivery. Today I'm a business analyst at Nationwide Building Society,
+          and project delivery. Today I'm a business analyst in UK financial services,
           turning security controls into clear, buildable requirements.
         </p>
         <p class="hero-sub mb-0">
@@ -89,29 +89,13 @@
 <!-- Credentials -->
 <section class="section">
   <div class="container">
-    <div class="row g-5">
-      <div class="col-lg-6">
-        <p class="eyebrow">Certifications</p>
-        <h2 class="mb-4">Credentials</h2>
-        <ul class="cred-list list-unstyled mb-0">
-          {% for cert in certifications %}
-          <li><i class="fas fa-certificate" aria-hidden="true"></i><span>{{ cert }}</span></li>
-          {% endfor %}
-        </ul>
-      </div>
-      <div class="col-lg-6">
-        <p class="eyebrow">Education</p>
-        <h2 class="mb-4">Study</h2>
-        <ul class="cred-list list-unstyled mb-0">
-          {% for e in education %}
-          <li>
-            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-            <span><strong>{{ e.degree }}</strong><br /><span class="text-secondary">{{ e.school }} · {{ e.years }}</span></span>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-    </div>
+    <p class="eyebrow">Certifications</p>
+    <h2 class="mb-4">Credentials</h2>
+    <ul class="cred-grid list-unstyled mb-0">
+      {% for cert in certifications %}
+      <li><i class="fas fa-certificate" aria-hidden="true"></i><span>{{ cert }}</span></li>
+      {% endfor %}
+    </ul>
 
     <div class="mt-5 pt-3">
       <p class="eyebrow">Verified badges</p>
