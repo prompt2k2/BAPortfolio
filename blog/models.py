@@ -28,6 +28,7 @@ class Post(models.Model):
     excerpt = models.TextField(max_length=300, help_text="Brief summary")
     content = CKEditor5Field('content', config_name='extends')
     category = models.ForeignKey(Category, on_delete=models.SET_NULL, null=True, blank=True)
+    featured_image = models.ImageField(upload_to='blog_images/', null=True, blank=True)
     
     # Simple tags field
     tags = models.CharField(max_length=200, blank=True)
