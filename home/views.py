@@ -223,7 +223,7 @@ def contact(request):
         if rate_limited(request, 'contact', limit=3, window=600):
             messages.error(request, 'Too many messages in a short time. Please try again in a few minutes.')
             return render(request, 'home/contact.html', {'form': form}, status=429)
-        if not turnstile_passed(request):
+        if not turnstile_passed(request, 'contact'):
             form.add_error(None, 'Please complete the "verify you are human" check.')
         if form.is_valid():
             # Send email
