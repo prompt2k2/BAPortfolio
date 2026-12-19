@@ -38,9 +38,6 @@ def home(request):
             'regulatory requirements into clear, testable work that '
             'architects, risk teams and suppliers can act on.'
         ),
-        # Optional: set to a file in static/, e.g. 'cv/Prosper-Popoola-CV.pdf',
-        # to show a "Download CV" button. Left empty until a CV is uploaded.
-        'cv_static_path': '',
     }
 
     focus_areas = [
