@@ -190,7 +190,7 @@
     <div class="text-danger small mb-3">{{ comment_form.non_field_errors|join:" " }}</div>
     {% endif %}
     {% if turnstile_site_key %}
-    <div class="cf-turnstile mb-3" data-sitekey="{{ turnstile_site_key }}" data-theme="auto"></div>
+    <div class="cf-turnstile mb-3" data-sitekey="{{ turnstile_site_key }}" data-action="comment" data-theme="auto"></div>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     {% endif %}
 

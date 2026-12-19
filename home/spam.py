@@ -5,8 +5,8 @@ Layers, cheapest first:
 2. Time trap: a signed timestamp; bots that post instantly (or replay an old
    form) are dropped.
 3. Per-IP rate limit.
-4. Optional Cloudflare Turnstile check, switched on by setting the
-   TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY environment variables.
+4. Cloudflare Turnstile, switched on once TURNSTILE_SECRET_KEY is set in the
+   environment (the public site key has a default in settings).
 """
 import json
 import logging
@@ -63,18 +63,27 @@ class HoneypotMixin(forms.Form):
         return time.time() - issued < MIN_FILL_SECONDS
 
 
+TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
+MAX_TOKEN_LENGTH = 2048
+
+
 def turnstile_enabled():
     return bool(getattr(settings, 'TURNSTILE_SITE_KEY', '') and getattr(settings, 'TURNSTILE_SECRET_KEY', ''))
 
 
-def turnstile_passed(request):
-    """Verify a Cloudflare Turnstile token. Passes when Turnstile is off.
-    Fails open if Cloudflare cannot be reached, so the form keeps working;
-    the other layers still apply."""
+def turnstile_passed(request, action):
+    """Verify a Cloudflare Turnstile token for one form (`action`).
+
+    Passes when Turnstile is off (no secret configured). Otherwise the token
+    must be present, at most 2048 characters, and Siteverify must report
+    success for the same action and one of our own hostnames. Tokens are
+    single-use, so Cloudflare rejects a replayed one. If Cloudflare can't be
+    reached the check fails closed and the visitor is asked to try again.
+    """
     if not turnstile_enabled():
         return True
     token = request.POST.get('cf-turnstile-response', '')
-    if not token:
+    if not token or len(token) > MAX_TOKEN_LENGTH:
         return False
     data = urllib.parse.urlencode({
         'secret': settings.TURNSTILE_SECRET_KEY,
@@ -82,13 +91,22 @@ def turnstile_passed(request):
         'remoteip': client_ip(request),
     }).encode()
     try:
-        with urllib.request.urlopen(
-            'https://challenges.cloudflare.com/turnstile/v0/siteverify', data=data, timeout=5
-        ) as resp:
-            return bool(json.load(resp).get('success'))
-    except Exception:  # network trouble: don't lock people out
-        logger.warning('Turnstile verification unavailable; allowing submission')
-        return True
+        with urllib.request.urlopen(TURNSTILE_VERIFY_URL, data=data, timeout=5) as resp:
+            result = json.load(resp)
+    except Exception:
+        logger.warning('Turnstile verification unavailable; rejecting submission')
+        return False
+    if result.get('success') is not True:
+        logger.info('Turnstile rejected token: %s', result.get('error-codes'))
+        return False
+    if result.get('action') != action:
+        logger.warning('Turnstile action mismatch: expected %s', action)
+        return False
+    allowed = {h.lower() for h in getattr(settings, 'TURNSTILE_HOSTNAMES', [])}
+    if (result.get('hostname') or '').lower() not in allowed:
+        logger.warning('Turnstile hostname not allowed: %s', result.get('hostname'))
+        return False
+    return True
 
 
 def client_ip(request):

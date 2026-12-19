@@ -288,8 +288,13 @@ if not DEBUG:
 # Optional Cloudflare Turnstile ("verify you are human") on the comment and
 # contact forms. Create a widget in the Cloudflare dashboard (Turnstile) and
 # set both keys in .env to switch it on. Leave unset to keep it off.
-TURNSTILE_SITE_KEY = os.getenv('TURNSTILE_SITE_KEY', '')
+# The site key is public. The secret stays in the server's .env only.
+TURNSTILE_SITE_KEY = os.getenv('TURNSTILE_SITE_KEY', '0x4AAAAAAG36cly0ncIl5vUm')
 TURNSTILE_SECRET_KEY = os.getenv('TURNSTILE_SECRET_KEY', '')
+# Hostnames Siteverify may report for a valid token. Keep localhost out of production.
+TURNSTILE_HOSTNAMES = [
+    h.strip() for h in os.getenv('TURNSTILE_HOSTNAMES', 'popoola.org.ng,www.popoola.org.ng').split(',') if h.strip()
+]
 
 # Cache used for simple form rate limiting.
 CACHES = {

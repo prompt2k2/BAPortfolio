@@ -41,7 +41,7 @@ def post_detail(request, slug):
         comment_form = CommentForm(data=request.POST)
         if comment_form.is_bot() or rate_limited(request, 'comment', limit=5, window=600):
             return redirect('post_detail', slug=post.slug)
-        if not turnstile_passed(request):
+        if not turnstile_passed(request, 'comment'):
             comment_form.add_error(None, 'Please complete the "verify you are human" check.')
         if comment_form.is_valid():
             new_comment = comment_form.save(commit=False)

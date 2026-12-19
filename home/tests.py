@@ -4,7 +4,10 @@ from django.core.cache import cache
 from django.test import TestCase, override_settings
 from django.utils import timezone
 
+import io
+import json
 import time
+from unittest import mock
 
 from blog.models import Comment, Post
 from home.spam import _signer
@@ -122,6 +125,41 @@ class SiteTests(TestCase):
         self.assertContains(response, 'cf-turnstile')
         self.comment()  # no Turnstile token
         self.assertEqual(Comment.objects.count(), 0)
+
+    def siteverify(self, **result):
+        body = json.dumps({'success': True, 'action': 'comment', 'hostname': 'www.popoola.org.ng', **result})
+        return mock.patch('home.spam.urllib.request.urlopen', return_value=io.BytesIO(body.encode()))
+
+    TS_ON = dict(TURNSTILE_SITE_KEY='site', TURNSTILE_SECRET_KEY='secret',
+                 TURNSTILE_HOSTNAMES=['popoola.org.ng', 'www.popoola.org.ng'])
+
+    def test_turnstile_widget_carries_action(self):
+        with self.settings(**self.TS_ON):
+            response = self.client.get('/blog/post/')
+        self.assertContains(response, 'data-action="comment"')
+
+    def test_turnstile_valid_token_accepted(self):
+        with self.settings(**self.TS_ON), self.siteverify():
+            self.comment(**{'cf-turnstile-response': 'tok'})
+        self.assertEqual(Comment.objects.count(), 1)
+
+    def test_turnstile_rejects_wrong_action_hostname_or_failure(self):
+        for result in ({'action': 'contact'}, {'hostname': 'evil.example'}, {'success': False}):
+            with self.settings(**self.TS_ON), self.siteverify(**result):
+                self.comment(**{'cf-turnstile-response': 'tok'})
+        self.assertEqual(Comment.objects.count(), 0)
+
+    def test_turnstile_rejects_oversized_token_without_calling_cloudflare(self):
+        with self.settings(**self.TS_ON), self.siteverify() as urlopen:
+            self.comment(**{'cf-turnstile-response': 'x' * 2049})
+        urlopen.assert_not_called()
+        self.assertEqual(Comment.objects.count(), 0)
+
+    def test_turnstile_fails_closed_when_cloudflare_unreachable(self):
+        with self.settings(**self.TS_ON), mock.patch('home.spam.urllib.request.urlopen', side_effect=OSError):
+            response = self.comment(**{'cf-turnstile-response': 'tok'})
+        self.assertEqual(Comment.objects.count(), 0)
+        self.assertContains(response, 'verify you are human')
 
     def test_theme_toggle_and_nonce_script_present(self):
         response = self.client.get('/')
