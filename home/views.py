@@ -26,30 +26,20 @@ def home(request):
 
     intro = {
         'name': 'Prosper O. Popoola',
-        'role': 'Business Analyst · Technology Security Risk',
+        'role': 'Business Analyst · Technology Change & Security Requirements',
         'tagline': (
-            'I help financial institutions understand, assess and prepare for '
-            'emerging technology security risk, with a focus on post-quantum '
-            'cryptography migration and AI security governance.'
+            'I help regulated organisations deliver technology change that works: '
+            'clear requirements, redesigned processes and security controls that '
+            'teams can actually build.'
         ),
         'description': (
-            'A business analyst with 16 years of combined experience in IT, '
-            'across business analysis, IT management and project delivery. '
-            'I connect risk, process and technology: turning security and '
-            'regulatory requirements into clear, testable work that '
-            'architects, risk teams and suppliers can act on.'
+            'Business analyst at Nationwide Building Society, with 16 years of '
+            'combined experience in IT across business analysis, IT management '
+            'and project delivery.'
         ),
     }
 
     focus_areas = [
-        {
-            'icon': 'fa-shield-halved',
-            'title': 'PQC & AI security',
-            'current': True,
-            'text': 'Post-quantum readiness (cryptographic '
-                    'discovery, inventories, migration roadmaps) and AI security '
-                    'governance for financial services.',
-        },
         {
             'icon': 'fa-list-check',
             'title': 'Security requirements',
@@ -60,15 +50,21 @@ def home(request):
         {
             'icon': 'fa-diagram-project',
             'title': 'Process improvement',
-            'text': 'AS-IS and TO-BE modelling in BPMN 2.0, root-cause analysis '
-                    'and Lean Six Sigma to take manual effort out of operations.',
+            'text': 'Discovery workshops, AS-IS and TO-BE modelling in BPMN 2.0, '
+                    'root-cause analysis and Lean Six Sigma to take manual effort '
+                    'out of operations.',
+        },
+        {
+            'icon': 'fa-arrows-rotate',
+            'title': 'Technology change',
+            'text': 'Platform upgrades and modernisation, ERP implementation and '
+                    'system integration, from requirements through UAT to go-live.',
         },
         {
             'icon': 'fa-server',
             'title': 'IT delivery',
-            'text': 'Incident response, ITIL service delivery, and ERP and '
-                    'network programmes delivered end to end as IT manager '
-                    'and project manager.',
+            'text': 'Incident response, ITIL service delivery, and network and ERP '
+                    'programmes delivered end to end as IT manager and project manager.',
         },
     ]
 
@@ -80,17 +76,19 @@ def home(request):
         {'num': '80 → 15', 'label': 'Days for group reporting after an ERP rollout across 11 companies'},
     ]
 
-    # "Learning in public": what is being studied now. Update as it changes.
-    learning_now = [
-        'NCSC post-quantum migration timelines',
-        'NIST IR 8547 and the FIPS 203, 204 and 205 PQC standards',
-        'Microsoft Learn: Responsible AI and Azure security',
+    credentials = [
+        'BCS International Diploma in Business Analysis',
+        'Project Management Professional (PMP)',
+        'ECBA (IIBA)',
+        'Lean Six Sigma Green Belt',
+        'ITIL Foundation',
+        'Microsoft Azure Fundamentals',
     ]
 
     context = {
         'intro': intro,
         'focus_areas': focus_areas,
-        'learning_now': learning_now,
+        'credentials': credentials,
         'proof': proof,
         'latest_posts': latest_posts,
         'posts_are_featured': bool(featured_posts),

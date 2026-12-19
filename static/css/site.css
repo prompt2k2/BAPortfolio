@@ -352,3 +352,9 @@ a:focus-visible, .btn:focus-visible, .form-control:focus-visible {
 .cred-list li:last-child { border-bottom: 0; }
 .cred-list i { color: var(--accent); margin-top: 0.3rem; width: 1.1rem; text-align: center; }
 .cert-container { display: flex; flex-wrap: wrap; gap: 20px; }
+
+/* Homepage credentials grid */
+.cred-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
+.cred-grid li { display: flex; gap: 0.75rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+.cred-grid i { color: var(--accent); margin-top: 0.3rem; }
+@media (max-width: 575.98px) { .cred-grid { grid-template-columns: 1fr; } }
