@@ -2,6 +2,10 @@
 {% load static %}
 
 {% block title %}{{ post.title }} | Prosper Popoola{% endblock %}
+{% block meta_description %}{{ post.excerpt|striptags }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ post.title }}{% endblock %}
+{% block og_description %}{{ post.excerpt|striptags }}{% endblock %}
 
 {% block content %}
 <style>

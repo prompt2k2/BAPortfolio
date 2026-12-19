@@ -13,25 +13,82 @@ def error_500(request):
     return render(request, '500.html', status=500)
 
 def home(request):
-    # Get latest blog posts
-    latest_posts = Post.objects.filter(status='published').order_by('-published_date')[:3]
+    published = Post.objects.filter(status='published').order_by('-published_date')
 
-     # My introduction
+    # Pin posts on the homepage by adding the tag "featured" in the admin.
+    # If nothing is pinned, the three most recent posts are shown instead.
+    featured_posts = [
+        p for p in published.filter(tags__icontains='featured')
+        if 'featured' in [t.strip().lower() for t in p.tags.split(',')]
+    ][:3]
+    latest_posts = featured_posts or list(published[:3])
+
     intro = {
-        'title': 'Prosper O. Popoola',
-        'tagline': 'Transforming business needs into technical solutions',
-        'description': 'Expert in requirements analysis, business process reengineering, process optimization, and stakeholder management.',
-        'highlights': [
-            'IT Service Delivery & Management',
-            'Process Improvement & Optimization',
-            'Stakeholder Management',
-            'Business Process Re-engineering',
-        ]
+        'name': 'Prosper O. Popoola',
+        'role': 'Business Analyst · Technology Security Risk',
+        'tagline': (
+            'I help financial institutions understand, assess and prepare for '
+            'emerging technology security risk, with a focus on post-quantum '
+            'cryptography migration and AI security governance.'
+        ),
+        'description': (
+            'A business analyst with a background in IT management and service '
+            'delivery. I connect risk, process and technology: turning security '
+            'and regulatory requirements into clear, testable work that '
+            'architects, risk teams and suppliers can act on.'
+        ),
+        # Optional: set to a file in static/, e.g. 'cv/Prosper-Popoola-CV.pdf',
+        # to show a "Download CV" button. Left empty until a CV is uploaded.
+        'cv_static_path': '',
+    }
+
+    focus_areas = [
+        {
+            'icon': 'fa-key',
+            'title': 'Post-quantum readiness',
+            'text': 'Cryptographic discovery, inventories and migration '
+                    'roadmaps aligned to the NCSC 2028, 2031 and 2035 milestones.',
+        },
+        {
+            'icon': 'fa-robot',
+            'title': 'AI security & governance',
+            'text': 'AI use-case risk tiering, threat modelling and control '
+                    'mapping against NIST AI RMF, ISO/IEC 42001 and OWASP.',
+        },
+        {
+            'icon': 'fa-diagram-project',
+            'title': 'Business analysis',
+            'text': 'Requirements engineering, BPMN process mapping, gap and '
+                    'impact analysis, and user stories with clear acceptance criteria.',
+        },
+        {
+            'icon': 'fa-server',
+            'title': 'IT service management',
+            'text': 'ITIL 4 service delivery, SLA and KPI management, change '
+                    'advisory and incident response.',
+        },
+    ]
+
+    # "Learning in public": what is being studied now and what comes next.
+    # Update as items are completed.
+    learning = {
+        'now': [
+            'NCSC post-quantum migration timelines',
+            'NIST IR 8547 and the FIPS 203, 204 and 205 PQC standards',
+            'Microsoft Learn: Responsible AI and Azure security',
+        ],
+        'next': [
+            'IIBA Certificate in Cybersecurity Analysis (IIBA-CCA), 2027',
+            'IAPP AI Governance Professional (AIGP), 2027',
+        ],
     }
 
     context = {
         'intro': intro,
+        'focus_areas': focus_areas,
+        'learning': learning,
         'latest_posts': latest_posts,
+        'posts_are_featured': bool(featured_posts),
     }
     return render(request, 'home/index.html', context)
 

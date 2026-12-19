@@ -43,9 +43,9 @@
                                 • <a href="{% url 'post_list_by_category' post.category.slug %}" class="text-decoration-none">{{ post.category.name }}</a>
                                 {% endif %}
                             </small>
-                            <h5 class="card-title mt-2">
+                            <h3 class="card-title fs-5 mt-2">
                                 <a href="{% url 'post_detail' post.slug %}" class="text-decoration-none text-dark">{{ post.title }}</a>
-                            </h5>
+                            </h3>
                             <p class="card-text">{{ post.excerpt|truncatechars:150 }}</p>
 
                             <!-- Tags -->
