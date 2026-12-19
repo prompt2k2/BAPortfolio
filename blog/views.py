@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.core.paginator import Paginator
 from .models import Post, Category, Comment
 from .forms import CommentForm
+from home.spam import rate_limited
 
 def post_list(request, category_slug=None):
     posts = Post.objects.filter(status='published')
@@ -37,6 +38,8 @@ def post_detail(request, slug):
 
     if request.method == 'POST':
         comment_form = CommentForm(data=request.POST)
+        if comment_form.is_bot() or rate_limited(request, 'comment', limit=5, window=600):
+            return redirect('post_detail', slug=post.slug)
         if comment_form.is_valid():
             new_comment = comment_form.save(commit=False)
             new_comment.post = post

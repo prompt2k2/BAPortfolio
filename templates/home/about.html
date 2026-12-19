@@ -1,347 +1,149 @@
-{% extends 'base.html' %} {% load static %} {% block title %}Prosper Popoola |
-About{% endblock %} {% block content %}
-<style>
-  /* 1. Marquee Enhancements */
-  .marquee-container {
-    overflow: hidden;
-    white-space: nowrap;
-    position: relative;
-    padding: 30px 0;
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 10%,
-      black 90%,
-      transparent
-    );
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 10%,
-      black 90%,
-      transparent
-    );
-  }
+{% extends 'base.html' %}
+{% load static %}
 
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: scroll 30s linear infinite;
-  }
+{% block title %}About | Prosper Popoola{% endblock %}
+{% block meta_description %}Prosper Popoola: business analyst with 16 years of combined experience in IT, moving into AI security and post-quantum cryptography readiness for financial services.{% endblock %}
+{% block og_title %}About Prosper Popoola{% endblock %}
 
-  .marquee-track:hover {
-    animation-play-state: paused;
-  }
-
-  .marquee-item {
-    flex: 0 0 auto;
-    width: 180px;
-    margin: 0 15px;
-  }
-
-  @keyframes scroll {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
-  }
-
-  /* 2. Profile Image & Card Glow */
-  .profile-img-container img {
-    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    width: 320px;
-    height: 320px;
-    object-fit: cover;
-  }
-
-  .profile-img-container:hover img {
-    transform: scale(1.05) rotate(2deg);
-    box-shadow: 0 25px 50px -12px rgba(99, 102, 241, 0.5) !important;
-  }
-
-  .skill-card {
-    border-radius: 24px !important;
-    background: var(--primary-glass) !important;
-    border: 1px solid var(--glass-border) !important;
-  }
-
-  .skill-header {
-    background: var(--accent-color) !important;
-    color: white !important;
-    border-radius: 20px 20px 0 0 !important;
-    font-weight: 600;
-    padding: 15px;
-  }
-
-  .cert-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-  }
-</style>
-
-<section class="container py-5">
-  <div class="row align-items-center">
-    <div class="col-lg-5 text-center mb-5 mb-lg-0" data-aos="zoom-in">
-      <div class="profile-img-container position-relative d-inline-block">
-        <img
-          src="{% static 'me.jpg' %}"
-          class="img-fluid rounded-circle shadow-lg border border-5 border-white"
-          alt="Prosper"
-        />
-        <div
-          class="position-absolute bottom-0 end-0 bg-primary text-white rounded-circle shadow-lg d-flex align-items-center justify-content-center"
-          style="width: 60px; height: 60px; border: 4px solid white"
-        >
-          <i class="fas fa-check-circle fa-2x"></i>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-lg-7 text-center text-lg-start" data-aos="fade-left">
-      <h1 class="display-3 fw-bold mb-2">
-        {{ about.name|default:"Prosper Popoola" }}
-      </h1>
-      <p class="lead text-primary fw-bold fs-4 mb-4">
-        {{ about.title|default:"Business Analyst & IT Project Manager" }}
-      </p>
-      <div class="mb-4 d-flex justify-content-center justify-content-lg-start">
-        <hr
-          style="
-            width: 80px;
-            height: 5px;
-            background: var(--accent-color);
-            opacity: 1;
-            border: none;
-            border-radius: 10px;
-          "
-        />
-      </div>
-      <div class="text-muted fs-5">
-        <p>
-          Business Analyst and IT Project Manager with 16 years of combined
-          experience in Information Technology.
-        </p>
-        <p>
-          My expertise spans managing network
-          infrastructure, IT Project Management, ERP software deployment, IT
-          Security, and Web Application Development.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="container py-5">
-  <h2 class="text-center mb-5 fw-bold" data-aos="fade-up">Core Competencies</h2>
-  <div class="row g-4">
-    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-      <div class="card h-100 skill-card shadow-sm">
-        <div class="skill-header text-center">Business Analysis</div>
-        <ul class="list-group list-group-flush bg-transparent">
-          <li class="list-group-item bg-transparent border-0">
-            <i class="fas fa-microscope me-2 text-primary"></i> Requirements
-            Engineering
-          </li>
-          <li class="list-group-item bg-transparent border-0">
-            <i class="fas fa-project-diagram me-2 text-primary"></i> BPMN
-            Process Mapping
-          </li>
-          <li class="list-group-item bg-transparent border-0">
-            <i class="fas fa-chart-line me-2 text-primary"></i> Gap & Impact
-            Analysis
-          </li>
-          <li class="list-group-item bg-transparent border-0">
-            <i class="fas fa-user-edit me-2 text-primary"></i> User Story
-            Creation
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
-      <div class="card h-100 skill-card shadow-sm">
-        <div class="skill-header text-center">ITSM & Service Delivery</div>
-        <ul class="list-group list-group-flush bg-transparent">
-          <li class="list-group-item bg-transparent border-0">
-            <i class="fas fa-sync me-2 text-primary"></i> ITIL 4 Methodology
-          </li>
-          <li class="list-group-item bg-transparent border-0">
-            <i class="fas fa-tachometer-alt me-2 text-primary"></i> SLA & KPI
-            Management
-          </li>
-          <li class="list-group-item bg-transparent border-0">
-            <i class="fas fa-shield-alt me-2 text-primary"></i> Change Advisory
-            (CAB)
-          </li>
-          <li class="list-group-item bg-transparent border-0">
-            <i class="fas fa-rocket me-2 text-primary"></i> Service Improvement
-            (SIP)
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
-      <div class="card h-100 skill-card shadow-sm">
-        <div class="skill-header text-center">IT Ops & DevOps</div>
-        <ul class="list-group list-group-flush bg-transparent">
-          <li class="list-group-item bg-transparent border-0">
-            <i class="fas fa-exclamation-triangle me-2 text-primary"></i>
-            Incident Response
-          </li>
-          <li class="list-group-item bg-transparent border-0">
-            <i class="fas fa-infinity me-2 text-primary"></i> CI/CD Lifecycle
-          </li>
-          <li class="list-group-item bg-transparent border-0">
-            <i class="fas fa-cloud me-2 text-primary"></i> Cloud Infrastructure
-          </li>
-          <li class="list-group-item bg-transparent border-0">
-            <i class="fas fa-biohazard me-2 text-primary"></i> Disaster Recovery
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="container-fluid py-5 bg-white bg-opacity-50">
+{% block content %}
+<!-- Intro -->
+<section class="hero-dark about-hero">
   <div class="container">
-    <h2 class="text-center mb-4 fw-bold">Tools & Technologies</h2>
-    <div class="marquee-container">
-      <div class="marquee-track">
-        <div class="marquee-item">
-          <div class="card h-100 text-center shadow-sm border-0 py-2">
-            <div class="card-body p-2">Jira</div>
-          </div>
+    <div class="row align-items-center g-5">
+      <div class="col-lg-8">
+        <p class="eyebrow">About</p>
+        <h1>Business analyst, moving into security risk</h1>
+        <p class="hero-lead mb-3">
+          I have 16 years of combined experience in IT, across business analysis, IT management
+          and project delivery. Today I'm a business analyst at Nationwide Building Society,
+          turning security controls into clear, buildable requirements.
+        </p>
+        <p class="hero-sub mb-0">
+          I'm now specialising in post-quantum cryptography readiness and AI security governance:
+          the work of translating between security architects, risk, compliance, suppliers and the board.
+          Based in Liverpool, UK.
+        </p>
+      </div>
+      <div class="col-lg-4 text-center text-lg-end">
+        <picture>
+          <source srcset="{% static 'me.webp' %}" type="image/webp" />
+          <img src="{% static 'me.jpg' %}" alt="Prosper Popoola" width="280" height="350" class="hero-photo about-photo" />
+        </picture>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <p class="eyebrow">Experience</p>
+        <h2>Where I've worked</h2>
+        <p class="text-secondary">From IT operations and ERP programmes in the energy sector to business analysis in UK financial services.</p>
+      </div>
+      <div class="col-lg-8">
+        <ol class="timeline list-unstyled mb-0">
+          {% for job in experience %}
+          <li class="timeline-item" data-aos="fade-up">
+            <div class="timeline-dates">{{ job.dates }}</div>
+            <h3 class="timeline-role">{{ job.role }}</h3>
+            <p class="timeline-org">{{ job.org }}{% if job.where %} · {{ job.where }}{% endif %}</p>
+            {% if job.points %}
+            <ul class="timeline-points">
+              {% for point in job.points %}<li>{{ point }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Skills</p>
+      <h2>What I bring to a programme</h2>
+    </div>
+    <div class="row g-4">
+      {% for group in skills %}
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+        <div class="card focus-card">
+          <span class="focus-icon"><i class="fas {{ group.icon }}" aria-hidden="true"></i></span>
+          <h3>{{ group.title }}</h3>
+          <ul class="skill-list list-unstyled mb-0">
+            {% for item in group.items %}<li>{{ item }}</li>{% endfor %}
+          </ul>
         </div>
-        <div class="marquee-item">
-          <div class="card h-100 text-center shadow-sm border-0 py-2">
-            <div class="card-body p-2">Confluence</div>
-          </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Credentials -->
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6">
+        <p class="eyebrow">Certifications</p>
+        <h2 class="mb-4">Credentials</h2>
+        <ul class="cred-list list-unstyled mb-0">
+          {% for cert in certifications %}
+          <li><i class="fas fa-certificate" aria-hidden="true"></i><span>{{ cert }}</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <p class="eyebrow">Education</p>
+        <h2 class="mb-4">Study</h2>
+        <ul class="cred-list list-unstyled mb-0">
+          {% for e in education %}
+          <li>
+            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+            <span><strong>{{ e.degree }}</strong><br /><span class="text-secondary">{{ e.school }} · {{ e.years }}</span></span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-5 pt-3">
+      <p class="eyebrow">Verified badges</p>
+      <div class="cert-container">
+        <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="0bc014b6-444a-4d49-81b5-2468774af9b5" data-share-badge-host="https://www.credly.com"></div>
+        <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="cdf830ac-41ba-4f4c-b74b-a193560372ab" data-share-badge-host="https://www.credly.com"></div>
+        <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="b0d9a5b3-6827-4a19-a784-97b04a91c685" data-share-badge-host="https://www.credly.com"></div>
+        <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="af009664-eed8-4fea-9f36-c20625d94344" data-share-badge-host="https://www.credly.com"></div>
+        <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="91d3851f-49e5-44ec-a132-6f223439699c" data-share-badge-host="https://www.credly.com"></div>
+        <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="70381ffe-da7c-46a6-a618-36439a1992c5" data-share-badge-host="https://www.credly.com"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="pb-5">
+  <div class="container">
+    <div class="cta-band" data-aos="fade-up">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h2 class="mb-2">Let's work together</h2>
+          <p class="mb-0">Interested in security requirements, PQC readiness or AI risk work? I'd be glad to hear from you.</p>
         </div>
-        <div class="marquee-item">
-          <div class="card h-100 text-center shadow-sm border-0 py-2">
-            <div class="card-body p-2">ServiceNow</div>
-          </div>
-        </div>
-        <div class="marquee-item">
-          <div class="card h-100 text-center shadow-sm border-0 py-2">
-            <div class="card-body p-2">Power BI</div>
-          </div>
-        </div>
-        <div class="marquee-item">
-          <div class="card h-100 text-center shadow-sm border-0 py-2">
-            <div class="card-body p-2">Visio</div>
-          </div>
-        </div>
-        <div class="marquee-item">
-          <div class="card h-100 text-center shadow-sm border-0 py-2">
-            <div class="card-body p-2">Python</div>
-          </div>
-        </div>
-        <div class="marquee-item">
-          <div class="card h-100 text-center shadow-sm border-0 py-2">
-            <div class="card-body p-2">Jira</div>
-          </div>
-        </div>
-        <div class="marquee-item">
-          <div class="card h-100 text-center shadow-sm border-0 py-2">
-            <div class="card-body p-2">Confluence</div>
-          </div>
-        </div>
-        <div class="marquee-item">
-          <div class="card h-100 text-center shadow-sm border-0 py-2">
-            <div class="card-body p-2">ServiceNow</div>
-          </div>
-        </div>
-        <div class="marquee-item">
-          <div class="card h-100 text-center shadow-sm border-0 py-2">
-            <div class="card-body p-2">Power BI</div>
-          </div>
-        </div>
-        <div class="marquee-item">
-          <div class="card h-100 text-center shadow-sm border-0 py-2">
-            <div class="card-body p-2">Visio</div>
-          </div>
-        </div>
-        <div class="marquee-item">
-          <div class="card h-100 text-center shadow-sm border-0 py-2">
-            <div class="card-body p-2">Python</div>
-          </div>
+        <div class="col-lg-5 text-lg-end">
+          <a href="{% url 'contact' %}" class="btn btn-primary btn-lg me-2 mb-2">Get in touch</a>
+          <a href="https://www.linkedin.com/in/oluwaseun-popoola-4a826421/" target="_blank" rel="noopener" class="btn btn-on-dark btn-lg mb-2">LinkedIn</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="container py-5">
-  <h2 class="text-center mb-5 fw-bold">Memberships & Certifications</h2>
-  <div class="cert-container" data-aos="fade-up">
-    <div
-      data-iframe-width="150"
-      data-iframe-height="270"
-      data-share-badge-id="0bc014b6-444a-4d49-81b5-2468774af9b5"
-      data-share-badge-host="https://www.credly.com"
-    ></div>
-    <div
-      data-iframe-width="150"
-      data-iframe-height="270"
-      data-share-badge-id="cdf830ac-41ba-4f4c-b74b-a193560372ab"
-      data-share-badge-host="https://www.credly.com"
-    ></div>
-    <div
-      data-iframe-width="150"
-      data-iframe-height="270"
-      data-share-badge-id="b0d9a5b3-6827-4a19-a784-97b04a91c685"
-      data-share-badge-host="https://www.credly.com"
-    ></div>
-    <div
-      data-iframe-width="150"
-      data-iframe-height="270"
-      data-share-badge-id="af009664-eed8-4fea-9f36-c20625d94344"
-      data-share-badge-host="https://www.credly.com"
-    ></div>
-    <div
-      data-iframe-width="150"
-      data-iframe-height="270"
-      data-share-badge-id="91d3851f-49e5-44ec-a132-6f223439699c"
-      data-share-badge-host="https://www.credly.com"
-    ></div>
-    <div
-      data-iframe-width="150"
-      data-iframe-height="270"
-      data-share-badge-id="70381ffe-da7c-46a6-a618-36439a1992c5"
-      data-share-badge-host="https://www.credly.com"
-    ></div>
-  </div>
-</section>
-
-<section class="container py-5 text-center">
-  <div class="card p-5 border-0 shadow-lg skill-card" data-aos="zoom-in">
-    <h2 class="mb-4 fw-bold">Professional Collaboration</h2>
-    <p class="lead mb-4 text-muted">
-      Interested in discussing IT strategy, Business Analysis best practices, or
-      exploring collaborative technical projects?
-    </p>
-    <div>
-      <a
-        href="{% url 'contact' %}"
-        class="btn btn-primary btn-lg px-5 py-3 rounded-pill"
-      >
-        Start a Conversation <i class="fas fa-comments ms-2"></i>
-      </a>
-    </div>
-  </div>
-</section>
-
-<script
-  type="text/javascript"
-  async
-  src="//cdn.credly.com/assets/utilities/embed.js"
-></script>
-
+<script async src="https://cdn.credly.com/assets/utilities/embed.js"></script>
 {% endblock %}

@@ -3,78 +3,66 @@
 
 {% block title %}Prosper Popoola | Business Analyst, AI Security &amp; PQC Readiness{% endblock %}
 
-{% block extra_css %}
-<style>
-    .hero-photo {
-        width: 260px;
-        height: 260px;
-        object-fit: cover;
-    }
-    .eyebrow {
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        font-weight: 600;
-        font-size: 0.9rem;
-        color: var(--accent-color);
-    }
-    .focus-icon {
-        width: 56px;
-        height: 56px;
-    }
-    .learning-list li {
-        padding: 0.4rem 0;
-    }
-    .contact-band {
-        background: var(--primary-glass);
-        border: 1px solid var(--glass-border);
-        border-radius: 24px;
-    }
-</style>
-{% endblock %}
-
 {% block content %}
 <!-- Hero -->
-<section class="hero py-5" data-aos="fade-up">
-    <div class="container py-4">
+<section class="hero-dark">
+    <div class="container">
         <div class="row align-items-center g-5">
-            <div class="col-lg-8 text-center text-lg-start">
-                <p class="eyebrow mb-2">{{ intro.role }}</p>
-                <h1 class="display-4 fw-bold mb-3">{{ intro.name }}</h1>
-                <p class="lead fs-4 mb-3">{{ intro.tagline }}</p>
-                <p class="text-secondary mb-4">{{ intro.description }}</p>
-                <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
-                    <a href="{% url 'contact' %}" class="btn btn-primary btn-lg shadow">
-                        <i class="fas fa-envelope me-2"></i>Get in touch
-                    </a>
-                    <a href="https://www.linkedin.com/in/oluwaseun-popoola-4a826421/" target="_blank" rel="noopener" class="btn btn-outline-dark btn-lg">
-                        <i class="fab fa-linkedin me-2"></i>LinkedIn
+            <div class="col-lg-7 col-xl-8">
+                <p class="eyebrow">{{ intro.role }}</p>
+                <h1>{{ intro.name }}</h1>
+                <p class="hero-lead mb-3">{{ intro.tagline }}</p>
+                <p class="hero-sub mb-4">{{ intro.description }}</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">Get in touch</a>
+                    <a href="https://www.linkedin.com/in/oluwaseun-popoola-4a826421/" target="_blank" rel="noopener" class="btn btn-on-dark btn-lg">
+                        <i class="fab fa-linkedin me-2" aria-hidden="true"></i>LinkedIn
                     </a>
                 </div>
             </div>
-            <div class="col-lg-4 text-center">
-                <img src="{% static 'me.jpg' %}" alt="Prosper Popoola"
-                     class="hero-photo rounded-circle shadow-lg border border-5 border-white" />
+            <div class="col-lg-5 col-xl-4 text-center text-lg-end">
+                <picture>
+                    <source srcset="{% static 'me.webp' %}" type="image/webp" />
+                    <img src="{% static 'me.jpg' %}" alt="Prosper Popoola" width="320" height="400"
+                         fetchpriority="high" class="hero-photo" />
+                </picture>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Focus areas -->
-<section class="py-5">
+<!-- Proof strip -->
+<section class="proof">
     <div class="container">
-        <h2 class="text-center mb-2">What I work on</h2>
-        <p class="text-center text-secondary mb-5">Security risk work, built on 16 years of combined experience in IT.</p>
-        <div class="row">
+        <div class="proof-inner row g-0">
+            {% for item in proof %}
+            <div class="col-md-3 proof-item">
+                <div class="proof-num">{{ item.num }}</div>
+                <div class="proof-label">{{ item.label }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Focus areas -->
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <p class="eyebrow">What I work on</p>
+            <h2>Security risk work, grounded in delivery</h2>
+            <p>Where I'm heading, and the business analysis and IT experience it builds on.</p>
+        </div>
+        <div class="row g-4">
             {% for area in focus_areas %}
-            <div class="col-md-6 col-lg-3 mb-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
-                <div class="card h-100 post-card">
-                    <div class="card-body">
-                        <div class="focus-icon bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3">
-                            <i class="fas {{ area.icon }} text-primary fa-lg"></i>
-                        </div>
-                        <h3 class="card-title fs-5">{{ area.title }}</h3>
-                        <p class="card-text text-secondary mb-0">{{ area.text }}</p>
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
+                <div class="card focus-card{% if area.current %} is-current{% endif %}">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <span class="focus-icon"><i class="fas {{ area.icon }}" aria-hidden="true"></i></span>
+                        {% if area.current %}<span class="tag-current">Current focus</span>{% endif %}
                     </div>
+                    <h3>{{ area.title }}</h3>
+                    <p>{{ area.text }}</p>
                 </div>
             </div>
             {% endfor %}
@@ -83,28 +71,25 @@
 </section>
 
 <!-- Learning in public -->
-<section class="py-5">
+<section class="section section-alt">
     <div class="container">
-        <div class="row g-4 align-items-stretch">
+        <div class="row g-5 align-items-start">
             <div class="col-lg-5">
-                <h2 class="mb-3">Learning in public</h2>
+                <p class="eyebrow">Learning in public</p>
+                <h2>What I'm studying now</h2>
                 <p class="text-secondary">
                     I'm building a specialism in post-quantum cryptography readiness and AI security
-                    for financial services. Here's what I'm studying at the moment.
-                    I write about it as I go on the blog and on LinkedIn.
+                    for financial services, and I write about it as I go.
                 </p>
                 <a href="{% url 'post_list' %}" class="btn btn-outline-primary mt-2">Read my writing</a>
             </div>
             <div class="col-lg-7">
-                <div class="card h-100 post-card">
-                    <div class="card-body">
-                        <h3 class="fs-5 mb-3"><i class="fas fa-book-open text-primary me-2"></i>Studying now</h3>
-                        <ul class="list-unstyled learning-list mb-0">
-                            {% for item in learning_now %}
-                            <li><i class="fas fa-circle-half-stroke text-primary me-2 small"></i>{{ item }}</li>
-                            {% endfor %}
-                        </ul>
-                    </div>
+                <div class="card p-4">
+                    <ul class="list-unstyled study-list mb-0">
+                        {% for item in learning_now %}
+                        <li><i class="fas fa-book-open" aria-hidden="true"></i><span>{{ item }}</span></li>
+                        {% endfor %}
+                    </ul>
                 </div>
             </div>
         </div>
@@ -112,69 +97,52 @@
 </section>
 
 <!-- Featured / latest posts -->
-<section class="py-5 bg-light">
+<section class="section">
     <div class="container">
-        <h2 class="text-center mb-5">{% if posts_are_featured %}Featured articles{% else %}Latest articles{% endif %}</h2>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 section-head mw-100">
+            <div>
+                <p class="eyebrow">Writing</p>
+                <h2 class="mb-0">{% if posts_are_featured %}Featured articles{% else %}Latest articles{% endif %}</h2>
+            </div>
+            <a href="{% url 'post_list' %}" class="fw-semibold text-decoration-none">All articles <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
+        </div>
 
         {% if latest_posts %}
-        <div class="row justify-content-center">
+        <div class="row g-4">
             {% for post in latest_posts %}
-            <div class="col-md-4 mb-4">
-                <div class="card h-100 post-card">
-                    <div class="card-body">
-                        {% if post.category %}
-                        <span class="badge bg-secondary mb-2">{{ post.category.name }}</span>
-                        {% endif %}
-
-                        <h3 class="card-title fs-5">{{ post.title }}</h3>
-                        <p class="card-text">{{ post.excerpt|truncatechars:120 }}</p>
-
-                        <div class="mt-3">
-                            <small class="text-muted">
-                                <i class="far fa-calendar me-1"></i>
-                                {{ post.published_date|date:"M d, Y" }}
-                            </small>
-                        </div>
-                    </div>
-                    <div class="card-footer bg-transparent border-0">
-                        <a href="{% url 'post_detail' post.slug %}" class="btn btn-sm btn-outline-primary">
-                            Read article →
-                        </a>
-                    </div>
-                </div>
+            <div class="col-md-6 col-lg-4">
+                <article class="card article-card">
+                    {% if post.category %}
+                    <div><span class="badge bg-secondary">{{ post.category.name }}</span></div>
+                    {% endif %}
+                    <h3><a href="{% url 'post_detail' post.slug %}">{{ post.title }}</a></h3>
+                    <p>{{ post.excerpt|truncatechars:140 }}</p>
+                    <div class="article-meta">{{ post.published_date|date:"j M Y" }}</div>
+                </article>
             </div>
             {% endfor %}
         </div>
-
-        <div class="text-center mt-4">
-            <a href="{% url 'post_list' %}" class="btn btn-primary">View all articles</a>
-        </div>
-
         {% else %}
-        <div class="text-center py-4">
-            <p class="lead">No blog posts yet. Check back soon!</p>
-        </div>
+        <p class="lead">No articles yet. Check back soon.</p>
         {% endif %}
     </div>
 </section>
 
 <!-- Contact call to action -->
-<section class="py-5">
+<section class="pb-5">
     <div class="container">
-        <div class="contact-band shadow-sm p-4 p-md-5" data-aos="fade-up">
+        <div class="cta-band" data-aos="fade-up">
             <div class="row align-items-center g-4">
-                <div class="col-lg-7 text-center text-lg-start">
+                <div class="col-lg-7">
                     <h2 class="mb-2">Let's talk</h2>
-                    <p class="text-secondary mb-0">
+                    <p class="mb-0">
                         Working on post-quantum readiness, AI risk or a security programme that needs
                         clear requirements? I'm happy to connect. Based in Liverpool, UK, and open to remote work.
                     </p>
                 </div>
-                <div class="col-lg-5 text-center text-lg-end">
+                <div class="col-lg-5 text-lg-end">
                     <a href="{% url 'contact' %}" class="btn btn-primary btn-lg me-2 mb-2">Send a message</a>
-                    <a href="mailto:email@popoola.org.ng" class="btn btn-outline-dark btn-lg mb-2">
-                        <i class="fas fa-envelope me-1"></i> Email
-                    </a>
+                    <a href="mailto:email@popoola.org.ng" class="btn btn-on-dark btn-lg mb-2">Email me</a>
                 </div>
             </div>
         </div>

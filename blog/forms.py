@@ -1,7 +1,8 @@
 from django import forms
 from .models import Comment, Post
+from home.spam import HoneypotMixin
 
-class CommentForm(forms.ModelForm):
+class CommentForm(HoneypotMixin, forms.ModelForm):
     class Meta:
         model = Comment
         fields = ['name', 'email', 'comment']

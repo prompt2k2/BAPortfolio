@@ -51,3 +51,4 @@ virtualenv/
 *~ 
 .DS_Store 
 Thumbs.db 
+myenv/

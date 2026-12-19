@@ -75,6 +75,7 @@ DEFAULT_FROM_EMAIL = 'Website Correspondence <email@popoola.org.ng>'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'django.middleware.csp.ContentSecurityPolicyMiddleware',
 'whitenoise.middleware.WhiteNoiseMiddleware',
 'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -85,7 +86,6 @@ MIDDLEWARE = [
 
 ]
 
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 ROOT_URLCONF = 'portfolio.urls'
 
@@ -100,6 +100,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'django.template.context_processors.csp',
             ],
         },
     },
@@ -242,20 +243,51 @@ CKEDITOR_5_CONFIGS = {
 # CKEditor 5 File Upload Configuration
 CKEDITOR_5_FILE_UPLOAD_PERMISSION = "staff"  # "staff" or "authenticated"
 CKEDITOR_5_ALLOW_ALL_TAGS = False
-CKEDITOR_5_UPLOAD_FILE_TYPES = ['jpeg', 'jpg', 'png', 'gif', 'bmp', 'webp', 'svg']
+# SVG is excluded: an uploaded SVG can carry script.
+CKEDITOR_5_UPLOAD_FILE_TYPES = ['jpeg', 'jpg', 'png', 'gif', 'bmp', 'webp']
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 # SECURITY SETTINGS FOR PRODUCTION
 if not DEBUG:
     # 1. Redirect all HTTP traffic to HTTPS
-    SECURE_SSL_REDIRECT = False
+    SECURE_SSL_REDIRECT = True
 
     # 2. Ensure cookies are only sent over HTTPS
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
 
-    # 3. HTTP Strict Transport Security (HSTS)
-    # Start with a low value (like 1 hour) to test, then increase to 1 year
-    SECURE_HSTS_SECONDS = 3600  # 1 hour
+    # 3. HTTP Strict Transport Security (HSTS): one year.
+    # Preload is off: only turn it on if you submit the domain to hstspreload.org,
+    # because removal from browser preload lists takes months.
+    SECURE_HSTS_SECONDS = 31536000
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-    SECURE_HSTS_PRELOAD = True
+    SECURE_HSTS_PRELOAD = False
+
+# Content Security Policy (built into Django 6.0).
+# Scripts must come from this site (or Credly's badge embed) or carry the
+# per-request nonce: <script nonce="{{ csp_nonce }}">.
+from django.utils.csp import CSP
+
+SECURE_CSP = {
+    "default-src": [CSP.SELF],
+    "script-src": [CSP.SELF, CSP.NONCE, "https://cdn.credly.com"],
+    # Templates use inline style attributes, so inline styles stay allowed.
+    "style-src": [CSP.SELF, CSP.UNSAFE_INLINE],
+    "img-src": [CSP.SELF, "data:", "https:"],
+    "font-src": [CSP.SELF, "data:"],
+    "connect-src": [CSP.SELF],
+    "frame-src": ["https://www.credly.com"],
+    "object-src": [CSP.NONE],
+    "base-uri": [CSP.SELF],
+    "form-action": [CSP.SELF],
+    "frame-ancestors": [CSP.NONE],
+}
+if not DEBUG:
+    SECURE_CSP["upgrade-insecure-requests"] = True
+
+# Cache used for simple form rate limiting.
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+    }
+}
