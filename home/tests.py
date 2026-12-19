@@ -4,7 +4,14 @@ from django.core.cache import cache
 from django.test import TestCase, override_settings
 from django.utils import timezone
 
+import time
+
 from blog.models import Comment, Post
+from home.spam import _signer
+
+
+def aged_ts(seconds=10):
+    return _signer.sign(str(int(time.time()) - seconds))
 
 
 @override_settings(
@@ -23,7 +30,8 @@ class SiteTests(TestCase):
         )
 
     def contact_data(self, **extra):
-        data = {'name': 'A', 'email': 'a@example.com', 'subject': 'Hi', 'message': 'Hello'}
+        data = {'name': 'A', 'email': 'a@example.com', 'subject': 'Hi', 'message': 'Hello',
+                'form_ts': aged_ts()}
         data.update(extra)
         return data
 
@@ -55,12 +63,14 @@ class SiteTests(TestCase):
 
     def test_comment_honeypot_drops_comment(self):
         self.client.post('/blog/post/', {
-            'name': 'Bot', 'email': 'b@example.com', 'comment': 'spam', 'website': 'x'})
+            'name': 'Bot', 'email': 'b@example.com', 'comment': 'spam', 'website': 'x',
+            'form_ts': aged_ts()})
         self.assertEqual(Comment.objects.count(), 0)
 
     def test_comment_saved_for_people(self):
         self.client.post('/blog/post/', {
-            'name': 'Reader', 'email': 'r@example.com', 'comment': 'Nice post'})
+            'name': 'Reader', 'email': 'r@example.com', 'comment': 'Nice post',
+            'form_ts': aged_ts()})
         self.assertEqual(Comment.objects.count(), 1)
 
     def test_post_share_image_uses_featured_image(self):
@@ -75,3 +85,45 @@ class SiteTests(TestCase):
             self.client.post('/contact/', self.contact_data(), HTTP_CF_CONNECTING_IP='203.0.113.1')
         response = self.client.post('/contact/', self.contact_data(), HTTP_CF_CONNECTING_IP='203.0.113.2')
         self.assertEqual(response.status_code, 302)
+
+    def comment(self, **extra):
+        data = {'name': 'Reader', 'email': 'r@example.com', 'comment': 'Nice post', 'form_ts': aged_ts()}
+        data.update(extra)
+        return self.client.post('/blog/post/', data)
+
+    def test_comment_posted_too_fast_is_dropped(self):
+        self.comment(form_ts=aged_ts(0))
+        self.assertEqual(Comment.objects.count(), 0)
+
+    def test_comment_without_timestamp_is_dropped(self):
+        self.comment(form_ts='')
+        self.assertEqual(Comment.objects.count(), 0)
+
+    def test_comment_with_forged_timestamp_is_dropped(self):
+        self.comment(form_ts=str(int(time.time()) - 60))
+        self.assertEqual(Comment.objects.count(), 0)
+
+    def test_comment_with_link_is_rejected_with_message(self):
+        response = self.comment(comment='Great post! Visit http://spam.example')
+        self.assertEqual(Comment.objects.count(), 0)
+        self.assertContains(response, 'Links aren')
+
+    def test_comment_mentioning_dotnet_is_allowed(self):
+        self.comment(comment='I use the .NET framework at work.')
+        self.assertEqual(Comment.objects.count(), 1)
+
+    def test_comment_form_renders_timestamp(self):
+        response = self.client.get('/blog/post/')
+        self.assertContains(response, 'name="form_ts"')
+
+    @override_settings(TURNSTILE_SITE_KEY='site', TURNSTILE_SECRET_KEY='secret')
+    def test_turnstile_required_when_enabled(self):
+        response = self.client.get('/blog/post/')
+        self.assertContains(response, 'cf-turnstile')
+        self.comment()  # no Turnstile token
+        self.assertEqual(Comment.objects.count(), 0)
+
+    def test_theme_toggle_and_nonce_script_present(self):
+        response = self.client.get('/')
+        self.assertContains(response, 'id="theme-toggle"')
+        self.assertIn("'nonce-", response['Content-Security-Policy'])

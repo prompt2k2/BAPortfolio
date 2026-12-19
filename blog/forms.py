@@ -1,6 +1,6 @@
 from django import forms
 from .models import Comment, Post
-from home.spam import HoneypotMixin
+from home.spam import HoneypotMixin, contains_link
 
 class CommentForm(HoneypotMixin, forms.ModelForm):
     class Meta:
@@ -16,3 +16,15 @@ class CommentForm(HoneypotMixin, forms.ModelForm):
             'email': forms.EmailInput(attrs={'class': 'form-control'}),
         
         }
+
+    def clean_name(self):
+        name = self.cleaned_data['name']
+        if contains_link(name):
+            raise forms.ValidationError('Please enter just your name.')
+        return name
+
+    def clean_comment(self):
+        comment = self.cleaned_data['comment']
+        if contains_link(comment):
+            raise forms.ValidationError('Links aren\'t allowed in comments. Please remove them and try again.')
+        return comment

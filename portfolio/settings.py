@@ -270,13 +270,13 @@ from django.utils.csp import CSP
 
 SECURE_CSP = {
     "default-src": [CSP.SELF],
-    "script-src": [CSP.SELF, CSP.NONCE, "https://cdn.credly.com"],
+    "script-src": [CSP.SELF, CSP.NONCE, "https://cdn.credly.com", "https://challenges.cloudflare.com"],
     # Templates use inline style attributes, so inline styles stay allowed.
     "style-src": [CSP.SELF, CSP.UNSAFE_INLINE],
     "img-src": [CSP.SELF, "data:", "https:"],
     "font-src": [CSP.SELF, "data:"],
     "connect-src": [CSP.SELF],
-    "frame-src": ["https://www.credly.com"],
+    "frame-src": ["https://www.credly.com", "https://challenges.cloudflare.com"],
     "object-src": [CSP.NONE],
     "base-uri": [CSP.SELF],
     "form-action": [CSP.SELF],
@@ -284,6 +284,12 @@ SECURE_CSP = {
 }
 if not DEBUG:
     SECURE_CSP["upgrade-insecure-requests"] = True
+
+# Optional Cloudflare Turnstile ("verify you are human") on the comment and
+# contact forms. Create a widget in the Cloudflare dashboard (Turnstile) and
+# set both keys in .env to switch it on. Leave unset to keep it off.
+TURNSTILE_SITE_KEY = os.getenv('TURNSTILE_SITE_KEY', '')
+TURNSTILE_SECRET_KEY = os.getenv('TURNSTILE_SECRET_KEY', '')
 
 # Cache used for simple form rate limiting.
 CACHES = {

@@ -119,6 +119,10 @@
                                             {{ form|crispy }}
                                         </div>
                                     </div>
+                                    {% if turnstile_site_key %}
+                                    <div class="cf-turnstile mb-3" data-sitekey="{{ turnstile_site_key }}" data-theme="auto"></div>
+                                    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+                                    {% endif %}
                                     <div class="mt-4">
                                         <button type="submit" class="btn btn-primary btn-lg px-5 rounded-pill shadow">
                                             Send Message <i class="fas fa-paper-plane ms-2"></i>
