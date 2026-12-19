@@ -45,7 +45,8 @@ def home(request):
         {
             'icon': 'fa-shield-halved',
             'title': 'PQC & AI security',
-            'text': 'My current focus: post-quantum readiness (cryptographic '
+            'current': True,
+            'text': 'Post-quantum readiness (cryptographic '
                     'discovery, inventories, migration roadmaps) and AI security '
                     'governance for financial services.',
         },
@@ -59,16 +60,24 @@ def home(request):
         {
             'icon': 'fa-diagram-project',
             'title': 'Process improvement',
-            'text': 'Redesigned patching for a 3,000-server estate, cutting '
-                    'manual effort by 35%. AS-IS and TO-BE modelling in BPMN 2.0.',
+            'text': 'AS-IS and TO-BE modelling in BPMN 2.0, root-cause analysis '
+                    'and Lean Six Sigma to take manual effort out of operations.',
         },
         {
             'icon': 'fa-server',
             'title': 'IT delivery',
-            'text': 'Cut incident resolution from 3 days to 22 hours with 99.98% '
-                    'uptime, and led an ERP across 11 companies that cut '
-                    'reporting from 80 days to 15.',
+            'text': 'Incident response, ITIL service delivery, and ERP and '
+                    'network programmes delivered end to end as IT manager '
+                    'and project manager.',
         },
+    ]
+
+    # Headline numbers shown under the hero. All from the CV.
+    proof = [
+        {'num': '16 yrs', 'label': 'Combined experience in IT'},
+        {'num': '3,000', 'label': 'Servers in a patching process I redesigned, cutting manual effort by 35%'},
+        {'num': '3d → 22h', 'label': 'Incident resolution time, with 99.98% uptime'},
+        {'num': '80 → 15', 'label': 'Days for group reporting after an ERP rollout across 11 companies'},
     ]
 
     # "Learning in public": what is being studied now. Update as it changes.
@@ -82,6 +91,7 @@ def home(request):
         'intro': intro,
         'focus_areas': focus_areas,
         'learning_now': learning_now,
+        'proof': proof,
         'latest_posts': latest_posts,
         'posts_are_featured': bool(featured_posts),
     }
