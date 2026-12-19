@@ -2,7 +2,8 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.core.paginator import Paginator
 from .models import Post, Category, Comment
 from .forms import CommentForm
-from home.spam import rate_limited
+from home.spam import rate_limited, turnstile_enabled, turnstile_passed
+from django.conf import settings
 
 def post_list(request, category_slug=None):
     posts = Post.objects.filter(status='published')
@@ -40,6 +41,8 @@ def post_detail(request, slug):
         comment_form = CommentForm(data=request.POST)
         if comment_form.is_bot() or rate_limited(request, 'comment', limit=5, window=600):
             return redirect('post_detail', slug=post.slug)
+        if not turnstile_passed(request):
+            comment_form.add_error(None, 'Please complete the "verify you are human" check.')
         if comment_form.is_valid():
             new_comment = comment_form.save(commit=False)
             new_comment.post = post
@@ -60,6 +63,7 @@ def post_detail(request, slug):
         'new_comment': new_comment,
         'comment_form': comment_form,
         'related_posts': related_posts,
+        'turnstile_site_key': settings.TURNSTILE_SITE_KEY if turnstile_enabled() else '',
     }
     return render(request, 'blog/detail.html', context)
 

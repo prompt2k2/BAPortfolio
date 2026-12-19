@@ -4,7 +4,7 @@ from django.contrib import messages
 from django.conf import settings
 from blog.models import Post
 from .forms import ContactForm
-from .spam import rate_limited
+from .spam import rate_limited, turnstile_enabled, turnstile_passed
 
 
 def error_404(request, exception):
@@ -223,6 +223,8 @@ def contact(request):
         if rate_limited(request, 'contact', limit=3, window=600):
             messages.error(request, 'Too many messages in a short time. Please try again in a few minutes.')
             return render(request, 'home/contact.html', {'form': form}, status=429)
+        if not turnstile_passed(request):
+            form.add_error(None, 'Please complete the "verify you are human" check.')
         if form.is_valid():
             # Send email
             name = form.cleaned_data['name']
@@ -258,4 +260,8 @@ def contact(request):
     else:
         form = ContactForm()
 
-    return render(request, 'home/contact.html', {'form': form})
+    context = {
+        'form': form,
+        'turnstile_site_key': settings.TURNSTILE_SITE_KEY if turnstile_enabled() else '',
+    }
+    return render(request, 'home/contact.html', context)
