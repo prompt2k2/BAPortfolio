@@ -32,6 +32,34 @@ URL_PATTERN = re.compile(r'(https?://|www\.|\[url|<a\s|\w\.(?:com|net|org|ru|xyz
 def contains_link(text):
     return bool(URL_PATTERN.search(text or ''))
 
+COMMENT_MIN_CHARS = 15
+COMMENT_MAX_CHARS = 2000
+_WORD = re.compile(r"[^\W\d_]+(?:['’-][^\W\d_]+)*")
+_REPEATED_CHAR = re.compile(r'(\w)\1{4,}')
+
+
+def low_quality_reason(text):
+    """Return a short, polite reason when a comment looks like filler or
+    keyboard mashing, or None when it reads like real writing."""
+    text = (text or '').strip()
+    if len(text) < COMMENT_MIN_CHARS:
+        return f'Please write at least {COMMENT_MIN_CHARS} characters.'
+    if len(text) > COMMENT_MAX_CHARS:
+        return f'Please keep comments under {COMMENT_MAX_CHARS} characters.'
+    if _REPEATED_CHAR.search(text):
+        return 'Please avoid repeating the same character over and over.'
+    words = [w.lower() for w in _WORD.findall(text)]
+    if len(words) < 3:
+        return 'Please write a sentence or two.'
+    if any(len(w) > 35 for w in words):
+        return 'That looks like a very long word. Please check your comment.'
+    if len({c for w in words for c in w}) < 6:
+        return 'That doesn\'t look like a real comment. Please write a sentence or two.'
+    if len(words) >= 4 and max(words.count(w) for w in set(words)) > len(words) / 2:
+        return 'Please avoid repeating the same word over and over.'
+    return None
+
+
 HONEYPOT_FIELD = 'website'
 
 
