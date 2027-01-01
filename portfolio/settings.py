@@ -34,8 +34,8 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 #DEBUG =  os.getenv('DEBUG') == 'True'
 DEBUG= False
 
-ALLOWED_HOSTS = ['popoola.org.ng', 'www.popoola.org.ng', 'prompt2k2.pythonanywhere.com', 'localhost', '127.0.0.1']
-CSRF_TRUSTED_ORIGINS = ['https://prompt2k2.pythonanywhere.com', 'https://popoola.org.ng', 'https://www.popoola.org.ng']
+ALLOWED_HOSTS = ['prosperpopoola.co.uk', 'www.prosperpopoola.co.uk', 'popoola.org.ng', 'www.popoola.org.ng', 'prompt2k2.pythonanywhere.com', 'localhost', '127.0.0.1']
+CSRF_TRUSTED_ORIGINS = ['https://prosperpopoola.co.uk', 'https://www.prosperpopoola.co.uk', 'https://prompt2k2.pythonanywhere.com', 'https://popoola.org.ng', 'https://www.popoola.org.ng']
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 # Application definition
@@ -293,7 +293,7 @@ TURNSTILE_SITE_KEY = os.getenv('TURNSTILE_SITE_KEY', '0x4AAAAAAG36cly0ncIl5vUm')
 TURNSTILE_SECRET_KEY = os.getenv('TURNSTILE_SECRET_KEY', '')
 # Hostnames Siteverify may report for a valid token. Keep localhost out of production.
 TURNSTILE_HOSTNAMES = [
-    h.strip() for h in os.getenv('TURNSTILE_HOSTNAMES', 'popoola.org.ng,www.popoola.org.ng').split(',') if h.strip()
+    h.strip() for h in os.getenv('TURNSTILE_HOSTNAMES', 'prosperpopoola.co.uk,www.prosperpopoola.co.uk,popoola.org.ng,www.popoola.org.ng').split(',') if h.strip()
 ]
 
 # Cache used for simple form rate limiting.

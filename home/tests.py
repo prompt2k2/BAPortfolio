@@ -11,6 +11,7 @@ from unittest import mock
 
 from blog.models import Comment, Post
 from home.spam import _signer
+from portfolio import settings as project_settings
 
 
 def aged_ts(seconds=10):
@@ -43,6 +44,15 @@ class SiteTests(TestCase):
             response = self.client.get(url)
             self.assertEqual(response.status_code, 200, url)
             self.assertIn("script-src 'self'", response['Content-Security-Policy'])
+
+    def test_new_and_old_domains_are_served(self):
+        hosts = ['www.prosperpopoola.co.uk', 'www.popoola.org.ng']
+        with self.settings(ALLOWED_HOSTS=project_settings.ALLOWED_HOSTS):
+            for host in hosts:
+                response = self.client.get('/robots.txt', HTTP_HOST=host)
+                self.assertContains(response, f'Sitemap: http://{host}/sitemap.xml')
+                self.assertIn(f'https://{host}', project_settings.CSRF_TRUSTED_ORIGINS)
+                self.assertIn(host, project_settings.TURNSTILE_HOSTNAMES)
 
     def test_homepage_shows_featured_post(self):
         response = self.client.get('/')
