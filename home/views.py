@@ -248,7 +248,7 @@ def contact(request):
                     subject=f'Portfolio Contact: {subject}',
                     message=email_message,
                     from_email=settings.DEFAULT_FROM_EMAIL,
-                    recipient_list=['email@popoola.org.ng'],  # Change to your email
+                    recipient_list=['prosper@popoola.org.ng'],
                     fail_silently=False,
                 )
                 messages.success(request, 'Your message has been sent successfully! I\'ll get back to you soon.')
