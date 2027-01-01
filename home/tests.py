@@ -61,6 +61,7 @@ class SiteTests(TestCase):
     def test_contact_form_sends_email(self):
         self.client.post('/contact/', self.contact_data())
         self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ['prosper@popoola.org.ng'])
 
     def test_contact_honeypot_drops_message(self):
         response = self.client.post('/contact/', self.contact_data(website='spam.example'))
